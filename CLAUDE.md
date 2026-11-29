@@ -5,8 +5,8 @@ This file guides Claude Code when working in this repo.
 ## What this is
 
 Zanuar's personal site: a field guide to coding with agents. Small, friendly
-tools for the moments an agent gets stuck, a teaser for ZRouter (still "In
-the works") and a page for herdr-rig (open source). Built with Next.js App
+tools for the moments an agent gets stuck, zanuar-stack (chapter 1) and a
+page for herdr-rig (open source). Built with Next.js App
 Router + TypeScript + Tailwind, aimed at EU/AU remote-first hiring managers
 for an AI agent engineering role.
 
@@ -38,16 +38,15 @@ ask the user if you need to deploy something and don't have them.
   files under `lib/`. Comma, colon, or period instead.
 - **Never invent metrics, integrations, or claims the user hasn't
   confirmed are real.** This is a professional portfolio; overclaiming is a
-  credibility risk, not a style nit. ZRouter stays "In the works", small
-  tools stay "Idea". If unsure whether something is implemented, ask before
+  credibility risk, not a style nit. Small tools stay "Idea". If unsure whether something is implemented, ask before
   adding it to the hero, a page, or a badge list.
 - **Ask before big subjective content/design rewrites.** Aesthetic direction,
   project scope, and personal narrative details (years of experience,
   employment status, what's shipped vs. planned) are the user's facts to
   confirm, not to infer or embellish.
 - **Pages are data, not templates.** Copy and structure live in
-  `lib/content.ts`, `lib/zrouter.ts` and `lib/herdr-rig.ts`. Don't fork
-  `app/zrouter/page.tsx` or `app/herdr-rig/page.tsx` per section.
+  `lib/content.ts` and `lib/herdr-rig.ts`. Don't fork
+  `app/herdr-rig/page.tsx` per section.
 - **No raw hex or hardcoded durations** in components. Use the tokens from
   `app/globals.css` / `tailwind.config.ts` (`color/*`, `radius/*`, `motion/*`,
   `text/*`).
@@ -70,21 +69,18 @@ ask the user if you need to deploy something and don't have them.
 - `tailwind.config.ts`: maps those tokens to utilities (colors, radius,
   stroke, motion, type scale, the 768/1200 breakpoints).
 - `lib/content.ts`: homepage copy and types for the hero, guide index
-  entries, tool cards, ZRouter teaser and about.
-- `lib/zrouter.ts`, `lib/herdr-rig.ts`: content and types for those pages.
+  entries, tool cards, zanuar-stack chapter and about.
+- `lib/herdr-rig.ts`: content and types for that page.
 - `lib/site.ts`: external links (GitHub, LinkedIn, X, email).
 - `components/ui/`: `Button` (primary/secondary via cva), `Tag` (status
   pills), `Container` (the breakpoint shell).
 - `components/home/`: homepage sections, including `hero`, `guide-index`,
-  `zrouter-section`, `zrouter-demo` (the interactive provider diagram),
-  `tool-cards`, `tool-visual` and `about`.
-- `components/home/demo-boundary.tsx`: error boundary around the ZRouter
-  demo, with the "The demo didn't load" fallback card.
+  `zanuar-stack-section`, `tool-cards`, `tool-visual` and `about`.
 - `components/motion/reveal.tsx`: scroll reveal wrapper. CSS does the
   fade/rise, Framer Motion only supplies in-view and reduced-motion.
 - `components/sections/`: shared page sections, including `page-hero`,
   `promise-cards`, `dark-callout`, `numbered-steps`, `showcase`,
-  `screenshot` (frame + skeleton), `checklist` and `live-map`.
+  `screenshot` (frame + skeleton) and `checklist`.
 - `components/nav.tsx`, `components/footer.tsx`: shared chrome; the mobile
   menu is a native `<dialog>`.
 - `DESIGN.md`: full design system reference.

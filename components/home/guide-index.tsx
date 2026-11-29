@@ -1,5 +1,4 @@
 import { Container } from '@/components/ui/container';
-import { Tag } from '@/components/ui/tag';
 import { GUIDE_ENTRIES, GUIDE_SUMMARY } from '@/lib/content';
 import { cn } from '@/lib/utils';
 
@@ -24,7 +23,7 @@ export function GuideIndex() {
           >
             {GUIDE_ENTRIES.map((entry, index) => {
               const isStack = entry.metaStyle === 'accent';
-              const filledBadge = index < 2;
+              const filledBadge = index === 0;
 
               return (
                 <li
@@ -68,10 +67,6 @@ export function GuideIndex() {
                     {entry.metaStyle === 'accent' ? (
                       <span className="hidden h-[32px] shrink-0 items-center whitespace-nowrap rounded-pill bg-highlight px-[14px] font-mono text-[13px] leading-[18px] text-ink md:inline-flex">
                         {entry.meta}
-                      </span>
-                    ) : entry.metaStyle === 'tag' ? (
-                      <span className="hidden shrink-0 md:block">
-                        <Tag variant="in-the-works">{entry.meta}</Tag>
                       </span>
                     ) : (
                       <span className="hidden shrink-0 text-[15px] font-medium text-muted md:block">

@@ -6,14 +6,14 @@ export const HERO = {
 } as const;
 
 export const GUIDE_SUMMARY =
-  'Six moments that break a coding session, and the tools I build for them.';
+  'Five moments that break a coding session, and the tools I build for them.';
 
 export type GuideEntry = {
   number: number;
   title: string;
   meta: string;
   href: string;
-  metaStyle?: 'accent' | 'tag';
+  metaStyle?: 'accent';
 };
 
 export const GUIDE_ENTRIES: readonly GuideEntry[] = [
@@ -26,31 +26,24 @@ export const GUIDE_ENTRIES: readonly GuideEntry[] = [
   },
   {
     number: 2,
-    title: 'When a provider goes down',
-    meta: 'ZRouter',
-    href: '#zrouter',
-    metaStyle: 'tag',
-  },
-  {
-    number: 3,
     title: 'When it forgets how you work',
     meta: 'Agent skills',
     href: '#skills',
   },
   {
-    number: 4,
+    number: 3,
     title: 'When it can’t reach your tools',
     meta: 'Plugins and MCP',
     href: '#plugins',
   },
   {
-    number: 5,
+    number: 4,
     title: 'When the same steps repeat',
     meta: 'CLI tools',
     href: '#cli',
   },
   {
-    number: 6,
+    number: 5,
     title: 'When your team works in Herdr',
     meta: 'herdr-rig',
     href: '#herdr',
@@ -84,7 +77,7 @@ export type ToolCard = {
 export const TOOL_CARDS: readonly ToolCard[] = [
   {
     id: 'skills',
-    number: 3,
+    number: 2,
     title: 'When it forgets how you work.',
     tag: 'Idea',
     body: 'Agent skills that write your habits down once. First ideas: one that learns a repo’s conventions, one that reviews a diff before you commit.',
@@ -94,17 +87,17 @@ export const TOOL_CARDS: readonly ToolCard[] = [
   },
   {
     id: 'plugins',
-    number: 4,
+    number: 3,
     title: 'When it can’t reach your tools.',
     tag: 'Idea',
-    body: 'Claude Code plugins and MCP servers. First ideas: a ZRouter plugin that shows which provider answered and what it cost, and an issue-to-branch server.',
+    body: 'Claude Code plugins and MCP servers. First ideas: a plugin that shows which provider answered and what it cost, and an issue-to-branch server.',
     bodyMobile:
-      'Plugins and MCP: a ZRouter plugin that shows which provider answered and what it cost, and an issue-to-branch server.',
+      'Plugins and MCP: a plugin that shows which provider answered and what it cost, and an issue-to-branch server.',
     visual: 'plugins',
   },
   {
     id: 'cli',
-    number: 5,
+    number: 4,
     title: 'When the same steps repeat.',
     tag: 'Idea',
     body: 'Small command-line tools. First ideas: one that sums up what the agent changed, one that packs repo context for a prompt.',
@@ -114,7 +107,7 @@ export const TOOL_CARDS: readonly ToolCard[] = [
   },
   {
     id: 'herdr',
-    number: 6,
+    number: 5,
     title: 'When your team works in Herdr.',
     tag: 'Open source',
     body: 'herdr-rig gives a manager, workers and reviewers a shared workflow in Herdr.',
@@ -124,23 +117,6 @@ export const TOOL_CARDS: readonly ToolCard[] = [
     href: '/herdr-rig',
   },
 ];
-
-export const ZROUTER = {
-  number: '2',
-  status: 'In the works',
-  title: 'When a provider goes down.',
-  lead: 'Your agent is halfway through a task when the provider starts failing. ZRouter, the one I’m building now, hands the request to the next provider and keeps the context and cache it already had.',
-  leadMobile:
-    'ZRouter, the one I’m building now, hands the request to the next provider and keeps the context and cache it already had.',
-  features: [
-    'Local gateways, first-class',
-    'OpenAI and Anthropic APIs',
-    'Cache-aware routing',
-    'Fallback and round robin',
-    'Request telemetry',
-    'Built-in dashboard',
-  ],
-} as const;
 
 export const ABOUT = {
   title: 'Who’s writing this guide.',
