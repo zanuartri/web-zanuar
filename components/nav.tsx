@@ -11,7 +11,6 @@ import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
   { href: '/', label: 'The guide' },
-  { href: '/zrouter', label: 'ZRouter' },
   { href: '/herdr-rig', label: 'herdr-rig' },
   { href: '/#about', label: 'About' },
 ];

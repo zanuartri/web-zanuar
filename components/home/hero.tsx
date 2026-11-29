@@ -44,10 +44,10 @@ export function Hero() {
           </p>
           <div className="flex flex-col gap-[22px] md:flex-row md:gap-3.5 md:pt-1.5">
             <a
-              href="#zrouter"
+              href="#zanuar-stack"
               className={cn(buttonVariants({ variant: 'primary' }), 'w-full md:w-auto')}
             >
-              Meet ZRouter
+              Meet zanuar-stack
             </a>
             <a
               href="#guide"

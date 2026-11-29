@@ -43,13 +43,13 @@ export default function NotFound() {
             Back to the guide
           </Link>
           <Link
-            href="/zrouter"
+            href="/herdr-rig"
             className={cn(
               buttonVariants({ variant: 'secondary' }),
               'h-[54px] w-full md:h-[58px] md:w-auto'
             )}
           >
-            Meet ZRouter
+            Meet herdr-rig
           </Link>
         </div>
       </Container>
