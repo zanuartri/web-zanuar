@@ -36,17 +36,15 @@ export function GuideIndex() {
                   <a
                     href={entry.href}
                     className={cn(
-                      'group flex min-h-12 items-center gap-[11px] rounded-pill border-2 border-transparent transition-colors duration-fast ease-out hover:border-ink hover:bg-cream active:border-ink active:bg-peach-soft md:px-4 md:py-[18px] xl:rounded-none xl:border-0 xl:px-0 xl:py-[11px] xl:hover:bg-transparent xl:active:bg-transparent',
-                      !isStack && 'gap-[20px]'
+                      'group flex min-h-12 items-center gap-[12px] rounded-pill border-2 border-transparent transition-colors duration-fast ease-out hover:border-ink hover:bg-cream active:border-ink active:bg-peach-soft md:px-4 md:py-[18px] xl:rounded-none xl:border-0 xl:px-0 xl:py-[11px] xl:hover:bg-transparent xl:active:bg-transparent xl:gap-[20px]'
                     )}
                   >
                     <span
                       className={cn(
-                        'h-[32px] w-[32px] shrink-0 items-center justify-center rounded-pill border-2 border-ink font-mono text-[13px] font-medium transition-colors duration-fast ease-out md:flex xl:h-[34px] xl:w-[34px] xl:text-[15px]',
-                        isStack ? 'flex' : 'hidden',
+                        'flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-pill font-mono text-[13px] font-medium transition-colors duration-fast ease-out xl:h-[34px] xl:w-[34px] xl:border-2 xl:border-ink xl:text-[15px]',
                         filledBadge
-                          ? 'bg-ink text-paper'
-                          : 'text-ink group-hover:bg-ink group-hover:text-paper group-active:bg-ink group-active:text-paper'
+                          ? 'border-2 border-ink bg-ink text-paper'
+                          : 'text-ink xl:group-hover:bg-ink xl:group-hover:text-paper xl:group-active:bg-ink xl:group-active:text-paper'
                       )}
                     >
                       {entry.number}
@@ -60,7 +58,6 @@ export function GuideIndex() {
                           : 'display-index-row text-[18px] font-[560] leading-[26px] md:text-[21px] md:leading-[26px]'
                       )}
                     >
-                      {!isStack && <span className="mr-3 md:hidden">{entry.number}</span>}
                       {entry.title}
                     </span>
 
