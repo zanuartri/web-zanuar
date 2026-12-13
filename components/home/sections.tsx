@@ -1,5 +1,7 @@
 import Image from 'next/image';
+import { Fragment } from 'react';
 import { ABOUT, FEATURED, HERO, OTHER, TOOLS } from '@/lib/content';
+import { motionStyle } from '@/lib/utils';
 
 function Arrow({ size = 12, width = 1.6 }: { size?: number; width?: number }) {
   return (
@@ -21,18 +23,29 @@ export function Hero() {
   return (
     <section className="wrap hero" id="top">
       <div>
-        <h1>{HERO.title}</h1>
-        <p className="hero-lede">{HERO.lede}</p>
+        <h1>
+          {HERO.title.split(' ').map((word, index) => (
+            <Fragment key={word}>
+              {index > 0 ? ' ' : null}
+              <span className="hero-enter hero-word" style={motionStyle(index)}>
+                {word}
+              </span>
+            </Fragment>
+          ))}
+        </h1>
+        <p className="hero-lede hero-enter" style={motionStyle(7)}>
+          {HERO.lede}
+        </p>
         <div className="cta-row">
-          <a className="btn btn--accent" href="#work">
+          <a className="btn btn--accent hero-enter" style={motionStyle(8)} href="#work">
             {HERO.firstCta}
           </a>
-          <a className="btn btn--outline" href="#tools">
+          <a className="btn btn--outline hero-enter" style={motionStyle(9)} href="#tools">
             {HERO.secondCta}
           </a>
         </div>
       </div>
-      <figure className="portrait">
+      <figure className="portrait hero-enter" style={motionStyle(6)}>
         <Image
           src="/avatar.png"
           alt={HERO.avatarAlt}
@@ -41,7 +54,9 @@ export function Hero() {
           unoptimized
           priority
         />
-        <figcaption className="portrait-chip">{HERO.bubble}</figcaption>
+        <figcaption className="portrait-chip hero-enter" style={motionStyle(8)}>
+          {HERO.bubble}
+        </figcaption>
       </figure>
     </section>
   );
@@ -54,10 +69,16 @@ export function Featured() {
     <section className="wrap" id="work" aria-labelledby="work-title">
       <div className="featured">
         <div>
-          <p className="eyebrow">{FEATURED.eyebrow}</p>
-          <h2 id="work-title">{FEATURED.title}</h2>
-          <p className="featured-lede">{FEATURED.lede}</p>
-          <ul className="chips">
+          <p className="eyebrow reveal" style={motionStyle(0)}>
+            {FEATURED.eyebrow}
+          </p>
+          <h2 id="work-title" className="reveal" style={motionStyle(1)}>
+            {FEATURED.title}
+          </h2>
+          <p className="featured-lede reveal" style={motionStyle(2)}>
+            {FEATURED.lede}
+          </p>
+          <ul className="chips reveal" style={motionStyle(3)}>
             {FEATURED.chips.map((chip, index) => (
               <li
                 key={chip}
@@ -68,7 +89,8 @@ export function Featured() {
             ))}
           </ul>
           <a
-            className="btn btn--ink"
+            className="btn btn--ink reveal"
+            style={motionStyle(4)}
             href={FEATURED.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -78,9 +100,13 @@ export function Featured() {
           </a>
         </div>
         <div className="diagram" role="img" aria-label={diagram.label}>
-          <span className="node node--orchestrator">{diagram.orchestrator}</span>
-          <span className="stem" aria-hidden="true" />
-          <span className="node node--manager">{diagram.manager}</span>
+          <span className="node node--orchestrator d-node" style={motionStyle(0)}>
+            {diagram.orchestrator}
+          </span>
+          <span className="stem d-line" style={motionStyle(1)} aria-hidden="true" />
+          <span className="node node--manager d-node" style={motionStyle(2)}>
+            {diagram.manager}
+          </span>
           <svg
             className="fork"
             viewBox="0 0 100 26"
@@ -88,7 +114,27 @@ export function Featured() {
             aria-hidden="true"
           >
             <path
-              d="M50 0V10M16 26V10M84 26V10M16 10h68"
+              className="d-line d-line--x"
+              style={motionStyle(3)}
+              d="M16 10h68"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+            <path
+              className="d-line"
+              style={motionStyle(4)}
+              d="M16 10V26"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+            <path
+              className="d-line"
+              style={motionStyle(4)}
+              d="M84 10V26"
               fill="none"
               stroke="currentColor"
               strokeWidth="1"
@@ -96,10 +142,16 @@ export function Featured() {
             />
           </svg>
           <div className="leaves">
-            <span className="node node--leaf">{diagram.worker}</span>
-            <span className="node node--leaf">{diagram.reviewer}</span>
+            <span className="node node--leaf d-node" style={motionStyle(5)}>
+              {diagram.worker}
+            </span>
+            <span className="node node--leaf d-node" style={motionStyle(6)}>
+              {diagram.reviewer}
+            </span>
           </div>
-          <p className="diagram-note">{diagram.note}</p>
+          <p className="diagram-note d-node" style={motionStyle(7)}>
+            {diagram.note}
+          </p>
         </div>
       </div>
     </section>
@@ -109,16 +161,17 @@ export function Featured() {
 export function SmallTools() {
   return (
     <section className="wrap section" id="tools" aria-labelledby="tools-title">
-      <div className="section-head">
+      <div className="section-head reveal" style={motionStyle(0)}>
         <p className="eyebrow">{TOOLS.eyebrow}</p>
         <h2 id="tools-title">{TOOLS.title}</h2>
         <p className="section-lede">{TOOLS.lede}</p>
       </div>
       <div className="card-grid">
-        {TOOLS.cards.map((card) => (
+        {TOOLS.cards.map((card, index) => (
           <a
             key={card.name}
-            className="card"
+            className="card reveal"
+            style={motionStyle(index + 1)}
             href={card.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -152,15 +205,16 @@ export function SmallTools() {
 export function OtherWork() {
   return (
     <section className="wrap section" id="more" aria-labelledby="more-title">
-      <div className="section-head">
+      <div className="section-head reveal" style={motionStyle(0)}>
         <p className="eyebrow">{OTHER.eyebrow}</p>
         <h2 id="more-title">{OTHER.title}</h2>
       </div>
       <div className="list">
-        {OTHER.rows.map((row) => (
+        {OTHER.rows.map((row, index) => (
           <a
             key={row.name}
-            className="row"
+            className="row reveal"
+            style={motionStyle(index + 1)}
             href={row.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -182,8 +236,12 @@ export function About() {
   return (
     <section className="band" id="about" aria-labelledby="about-title">
       <div className="wrap">
-        <h2 id="about-title">{ABOUT.title}</h2>
-        <p>{ABOUT.body}</p>
+        <h2 id="about-title" className="reveal" style={motionStyle(0)}>
+          {ABOUT.title}
+        </h2>
+        <p className="reveal" style={motionStyle(1)}>
+          {ABOUT.body}
+        </p>
       </div>
     </section>
   );

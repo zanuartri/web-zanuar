@@ -1,24 +1,46 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NAV, THEME_STORAGE_KEY } from '@/lib/content';
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
+  const swapTimer = useRef<number | null>(null);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'dark');
+    return () => {
+      if (swapTimer.current !== null) window.clearTimeout(swapTimer.current);
+    };
   }, []);
 
   const toggle = () => {
-    const next = !dark;
-    document.documentElement.dataset.theme = next ? 'dark' : 'light';
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next ? 'dark' : 'light');
-    } catch {
-      // Theme still works for this page when storage is blocked.
+    const root = document.documentElement;
+    const next = root.dataset.theme !== 'dark';
+    const apply = () => {
+      root.dataset.theme = next ? 'dark' : 'light';
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next ? 'dark' : 'light');
+      } catch {
+        // Theme still works for this page when storage is blocked.
+      }
+      setDark(next);
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply();
+      return;
     }
-    setDark(next);
+
+    if (swapTimer.current !== null) window.clearTimeout(swapTimer.current);
+    root.classList.add('theme-swap');
+    const half =
+      parseFloat(getComputedStyle(root).getPropertyValue('--motion-theme')) || 120;
+    swapTimer.current = window.setTimeout(() => {
+      apply();
+      window.requestAnimationFrame(() => root.classList.remove('theme-swap'));
+      swapTimer.current = null;
+    }, half);
   };
 
   return (
