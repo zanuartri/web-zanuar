@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Footer } from '@/components/footer';
-import { Reveal } from '@/components/motion/reveal';
 import { Nav } from '@/components/nav';
+import { NAV, SITE, THEME_STORAGE_KEY } from '@/lib/content';
 import './globals.css';
 
 const fraunces = localFont({
@@ -26,10 +26,12 @@ const dmMono = localFont({
   display: 'swap',
 });
 
+const themeScript = `(function(){var saved;try{saved=localStorage.getItem('${THEME_STORAGE_KEY}')}catch(e){}var dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://zanuar.dev'),
-  title: 'zanuar',
-  description: 'Small, friendly tools I build for the moments an agent gets stuck.',
+  title: SITE.title,
+  description: SITE.description,
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [
@@ -47,13 +49,18 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${fraunces.variable} ${dmSans.variable} ${dmMono.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen bg-cream font-sans text-ink antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="text-ink">
+        <a className="skip" href="#main">
+          {NAV.skip}
+        </a>
         <Nav />
         {children}
-        <Reveal>
-          <Footer />
-        </Reveal>
+        <Footer />
       </body>
     </html>
   );

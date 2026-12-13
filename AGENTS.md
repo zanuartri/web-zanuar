@@ -11,17 +11,14 @@ https://zanuar.dev.
 ## Layout
 
 - `app/page.tsx`: composes the homepage sections.
-- `app/herdr-rig/page.tsx`: herdr-rig page; renders the `HERDR_RIG` data object.
-- `app/layout.tsx`: local fonts, metadata, `Nav`/`Footer`; imports `app/globals.css`.
+- `app/layout.tsx`: local fonts, metadata, theme boot script, `Nav`/`Footer`; imports `app/globals.css`.
 - `app/globals.css`: design tokens, base type, focus ring, reduced-motion rules.
-- `lib/content.ts`: homepage copy and types (hero, guide index, tools, about).
-- `lib/herdr-rig.ts`: herdr-rig page copy and types.
-- `lib/site.ts`: external links (GitHub, LinkedIn, X, email).
-- `components/home/`, `components/sections/`: homepage and shared page sections.
-- `components/ui/`: `Button`, `Tag`, `Container` primitives (no UI library).
+- `lib/content.ts`: all copy, links and structured data (hero, featured, tools, other work, about, footer, 404).
+- `components/home/sections.tsx`: the five homepage sections.
+- `components/theme-toggle.tsx`: client-only theme toggle.
 - `components/motion/reveal.tsx`: scroll reveal; CSS animates, Framer Motion gates in-view.
-- `components/nav.tsx`, `components/footer.tsx`: shared chrome; mobile menu is a native `<dialog>`.
-- `tailwind.config.ts`: maps tokens to utilities and defines breakpoints.
+- `components/nav.tsx`, `components/footer.tsx`: shared chrome.
+- `tailwind.config.ts`: maps rev-04 tokens to utilities.
 - `DESIGN.md`: design-system rulebook; read before any UI change.
 - `docker-compose.traefik.yml`: production deploy definition (see Deploy).
 
@@ -76,8 +73,8 @@ style-token changes.
 
 ## Conventions
 
-- Pages are data, not templates. Add or edit copy in `lib/content.ts` or
-  `lib/herdr-rig.ts`; do not fork `app/herdr-rig/page.tsx` per section.
+- Pages assemble components, not copy. Add or edit copy in `lib/content.ts`;
+  the site is one page with no project detail routes.
 - Never use raw hex colors or hardcoded motion durations in components. Use
   tokens from `app/globals.css` / `tailwind.config.ts` (`color/*`, `radius/*`,
   `motion/*`, `text/*`).
