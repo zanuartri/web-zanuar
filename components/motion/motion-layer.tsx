@@ -16,7 +16,7 @@ export function MotionLayer() {
 
     const onReduce = (event: MediaQueryListEvent) => {
       if (!event.matches) return;
-      root.classList.remove('motion', 'theme-swap', 'scrolled');
+      root.classList.remove('motion', 'scrolled');
       root.style.setProperty('--scroll-progress', '0');
     };
 
@@ -25,12 +25,16 @@ export function MotionLayer() {
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add('is-in');
-            if (entry.target.classList.contains('diagram')) {
-              entry.target.classList.add('is-active');
+            const element = entry.target;
+            if (element.classList.contains('diagram')) {
+              element.classList.toggle('is-inview', entry.isIntersecting);
+              element.classList.toggle('is-live', entry.isIntersecting && !document.hidden);
+              if (entry.isIntersecting) element.classList.add('is-entered');
+              continue;
             }
-            observer?.unobserve(entry.target);
+            if (!entry.isIntersecting) continue;
+            element.classList.add('is-in');
+            observer?.unobserve(element);
           }
         },
         { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
@@ -40,23 +44,27 @@ export function MotionLayer() {
       root.classList.remove('motion');
     }
 
+    const onVisibility = () => {
+      document.querySelectorAll('.diagram.is-inview').forEach((element) => {
+        element.classList.toggle('is-live', !document.hidden);
+      });
+    };
+
     onScroll();
+    onVisibility();
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
     if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
     else reduce.addListener(onReduce);
 
     return () => {
       observer?.disconnect();
       window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibility);
       if (reduce.removeEventListener) reduce.removeEventListener('change', onReduce);
       else reduce.removeListener(onReduce);
     };
   }, []);
 
-  return (
-    <>
-      <div className="scroll-progress" aria-hidden="true" />
-      <div className="theme-veil" aria-hidden="true" />
-    </>
-  );
+  return <div className="scroll-progress" aria-hidden="true" />;
 }

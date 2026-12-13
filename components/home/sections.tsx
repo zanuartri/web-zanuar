@@ -100,11 +100,18 @@ export function Featured() {
           </a>
         </div>
         <div className="diagram" role="img" aria-label={diagram.label}>
-          <span className="node node--orchestrator d-node" style={motionStyle(0)}>
+          <span className="flow-dot flow-dot--stem" aria-hidden="true" />
+          <span className="flow-dot flow-dot--left" aria-hidden="true" />
+          <span className="flow-dot flow-dot--right" aria-hidden="true" />
+          <span
+            className="node node--orchestrator d-node"
+            style={motionStyle(0)}
+            tabIndex={0}
+          >
             {diagram.orchestrator}
           </span>
-          <span className="stem d-line" style={motionStyle(1)} aria-hidden="true" />
-          <span className="node node--manager d-node" style={motionStyle(2)}>
+          <span className="stem d-line" style={motionStyle(0)} aria-hidden="true" />
+          <span className="node node--manager d-node" style={motionStyle(1)} tabIndex={0}>
             {diagram.manager}
           </span>
           <svg
@@ -115,7 +122,7 @@ export function Featured() {
           >
             <path
               className="d-line d-line--x"
-              style={motionStyle(3)}
+              style={motionStyle(1)}
               d="M16 10h68"
               fill="none"
               stroke="currentColor"
@@ -124,7 +131,7 @@ export function Featured() {
             />
             <path
               className="d-line"
-              style={motionStyle(4)}
+              style={motionStyle(1)}
               d="M16 10V26"
               fill="none"
               stroke="currentColor"
@@ -133,7 +140,7 @@ export function Featured() {
             />
             <path
               className="d-line"
-              style={motionStyle(4)}
+              style={motionStyle(1)}
               d="M84 10V26"
               fill="none"
               stroke="currentColor"
@@ -142,14 +149,14 @@ export function Featured() {
             />
           </svg>
           <div className="leaves">
-            <span className="node node--leaf d-node" style={motionStyle(5)}>
+            <span className="node node--leaf d-node" style={motionStyle(2)} tabIndex={0}>
               {diagram.worker}
             </span>
-            <span className="node node--leaf d-node" style={motionStyle(6)}>
+            <span className="node node--leaf d-node" style={motionStyle(2)} tabIndex={0}>
               {diagram.reviewer}
             </span>
           </div>
-          <p className="diagram-note d-node" style={motionStyle(7)}>
+          <p className="diagram-note d-node" style={motionStyle(3)}>
             {diagram.note}
           </p>
         </div>
@@ -210,11 +217,10 @@ export function OtherWork() {
         <h2 id="more-title">{OTHER.title}</h2>
       </div>
       <div className="list">
-        {OTHER.rows.map((row, index) => (
+        {OTHER.rows.map((row) => (
           <a
             key={row.name}
-            className="row reveal"
-            style={motionStyle(index + 1)}
+            className="row"
             href={row.href}
             target="_blank"
             rel="noopener noreferrer"

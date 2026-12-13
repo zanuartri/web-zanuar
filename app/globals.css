@@ -28,12 +28,25 @@
   --motion-base: 250ms;
   --motion-slow: 520ms;
   --motion-draw: 320ms;
-  --motion-theme: 120ms;
+  --motion-theme: 500ms;
   --motion-stagger: 70ms;
   --motion-lead: 80ms;
   --motion-reduced: 1ms;
+  --motion-button: 200ms;
+  --motion-press: 90ms;
+  --motion-arrow: 220ms;
+  --motion-underline: 280ms;
+  --motion-node: 450ms;
+  --motion-flow: 400ms;
+  --motion-pulse: 600ms;
+  --motion-loop: 4s;
+  --motion-stagger-diagram: 120ms;
+  --motion-lead-line: 60ms;
   --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-button: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-theme: cubic-bezier(0.4, 0, 0.2, 1);
+  --color-shadow: rgb(23 22 18 / 0.14);
 
   --content: 1120px;
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -58,6 +71,7 @@
   --color-on-accent: #14120f;
   --color-on-ink: #100e0c;
   --color-focus: #f4efe5;
+  --color-shadow: rgb(0 0 0 / 0.45);
 }
 
 *,
@@ -200,6 +214,17 @@ a {
   border-color: var(--color-ink);
 }
 
+.nav-gh,
+.theme-toggle,
+.btn {
+  transition:
+    transform var(--motion-button) var(--ease-button),
+    background-color var(--motion-button) var(--ease-button),
+    border-color var(--motion-button) var(--ease-button),
+    color var(--motion-button) var(--ease-button),
+    box-shadow var(--motion-button) var(--ease-button);
+}
+
 .theme-toggle {
   position: relative;
   display: inline-grid;
@@ -233,29 +258,23 @@ a {
   width: 18px;
   height: 18px;
   margin: -9px 0 0 -9px;
-  transition:
-    opacity var(--motion-base) var(--motion-ease),
-    transform var(--motion-base) var(--motion-ease);
+  transition: opacity var(--motion-button) var(--ease-button);
 }
 
 .theme-toggle .icon-sun {
   opacity: 1;
-  transform: rotate(0) scale(1);
 }
 
 .theme-toggle .icon-moon {
   opacity: 0;
-  transform: rotate(-90deg) scale(0.7);
 }
 
 :root[data-theme='dark'] .theme-toggle .icon-sun {
   opacity: 0;
-  transform: rotate(90deg) scale(0.7);
 }
 
 :root[data-theme='dark'] .theme-toggle .icon-moon {
   opacity: 1;
-  transform: rotate(0) scale(1);
 }
 
 .hero {
@@ -299,10 +318,6 @@ a {
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  transition:
-    background-color var(--motion-fast) var(--motion-ease),
-    border-color var(--motion-fast) var(--motion-ease),
-    transform var(--motion-fast) var(--motion-ease);
 }
 
 .btn--accent {
@@ -333,10 +348,6 @@ a {
 .btn--ink:hover {
   background: var(--color-accent);
   color: var(--color-on-accent);
-}
-
-.btn:active {
-  transform: translateY(1px);
 }
 
 .portrait {
@@ -440,6 +451,9 @@ a {
 }
 
 .diagram {
+  --fork-half: 15.5cqw;
+  position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -449,16 +463,33 @@ a {
 }
 
 .node {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   padding: 0 22px;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 500;
   text-align: center;
   white-space: nowrap;
+  transition:
+    transform var(--motion-button) var(--ease-button),
+    border-color var(--motion-button) var(--ease-button),
+    box-shadow var(--motion-button) var(--ease-button);
+}
+
+.diagram .node:hover,
+.diagram .node:focus-visible {
+  border-color: var(--color-accent);
+}
+
+html.motion .diagram .node:hover,
+html.motion .diagram .node:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--color-shadow);
 }
 
 .node--orchestrator {
@@ -474,7 +505,7 @@ a {
 .node--leaf {
   min-height: 40px;
   padding: 0 18px;
-  border: 1px solid var(--color-line-strong);
+  border-color: var(--color-line-strong);
   background: var(--color-surface);
   color: var(--color-ink);
   font-size: 13px;
@@ -483,7 +514,8 @@ a {
 .stem {
   width: 1px;
   height: 26px;
-  background: var(--color-connector);
+  background-color: var(--color-connector);
+  transition: background-color var(--motion-button) var(--ease-button);
 }
 
 .fork {
@@ -491,6 +523,50 @@ a {
   width: 62%;
   height: 26px;
   color: var(--color-connector);
+  transition: color var(--motion-button) var(--ease-button);
+}
+
+.diagram:has(.node--manager:hover) .stem,
+.diagram:has(.node--manager:focus-visible) .stem {
+  background-color: var(--color-accent);
+}
+
+.diagram:has(.node--leaf:hover) .fork,
+.diagram:has(.node--leaf:focus-visible) .fork {
+  color: var(--color-accent);
+}
+
+.flow-dot {
+  position: absolute;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flow-dot--stem {
+  top: 62px;
+  left: calc(50% - 3px);
+}
+
+.flow-dot--left,
+.flow-dot--right {
+  top: 164px;
+  left: calc(50% - 3px);
+}
+
+.diagram .node--manager::after,
+.diagram .node--leaf::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  content: '';
 }
 
 .leaves {
@@ -593,11 +669,10 @@ a {
 }
 
 .go svg {
-  transition: transform var(--motion-fast) var(--motion-ease);
+  transition: transform var(--motion-arrow) var(--ease-button);
 }
 
-.card:hover .go svg,
-.row:hover .go svg {
+.card:hover .go svg {
   transform: translate(2px, -2px);
 }
 
@@ -615,14 +690,15 @@ a {
   padding: 10px 4px;
   border-bottom: 1px solid var(--color-line);
   text-decoration: none;
-  transition:
-    background-color var(--motion-fast) var(--motion-ease),
-    padding-left var(--motion-fast) var(--motion-ease);
 }
 
-.row:hover {
-  padding-left: 12px;
-  background: var(--color-surface);
+.row .go svg {
+  transition: transform var(--motion-arrow) var(--ease-button);
+}
+
+.row:hover .go svg,
+.row:focus-visible .go svg {
+  transform: translate(3px, -3px);
 }
 
 .row-name {
@@ -859,6 +935,10 @@ a {
     width: 78%;
   }
 
+  .diagram {
+    --fork-half: 19.5cqw;
+  }
+
   .section {
     padding-top: 64px;
   }
@@ -898,10 +978,6 @@ a {
   .row .go {
     grid-column: 2;
     grid-row: 1 / span 2;
-  }
-
-  .row:hover {
-    padding-left: 8px;
   }
 
   .band {
@@ -961,20 +1037,6 @@ a {
   transition: transform var(--motion-fast) var(--motion-ease);
 }
 
-.theme-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 35;
-  background: var(--color-paper);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--motion-theme) var(--motion-ease);
-}
-
-html.theme-swap .theme-veil {
-  opacity: 0.55;
-}
-
 header {
   position: sticky;
   top: 0;
@@ -1018,8 +1080,7 @@ html.motion .hero-word {
 }
 
 html.motion .hero-enter {
-  opacity: 0;
-  animation: mMotionRise var(--motion-slow) var(--ease-soft) both;
+  animation: mMotionRise var(--motion-slow) var(--ease-soft) backwards;
   animation-delay: calc(
     var(--motion-lead) + var(--motion-stagger) * var(--i, 0)
   );
@@ -1037,59 +1098,243 @@ html.motion .reveal.is-in {
   animation-delay: calc(var(--motion-stagger) * var(--i, 0));
 }
 
-html.motion .diagram .d-node {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity var(--motion-slow) var(--ease-soft),
-    transform var(--motion-slow) var(--ease-soft);
-  transition-delay: calc(var(--motion-stagger) * var(--i, 0));
+@keyframes mNodeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-html.motion .diagram.is-active .d-node {
-  opacity: 1;
-  transform: none;
+@keyframes mStemDraw {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes mForkDraw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+html.motion .diagram:not(.is-entered) .d-node,
+html.motion .diagram:not(.is-entered) .d-line {
+  opacity: 0;
+}
+
+html.motion .diagram.is-entered .d-node {
+  animation: mNodeEnter var(--motion-node) var(--ease-soft) backwards;
+  animation-delay: calc(var(--motion-stagger-diagram) * var(--i, 0));
 }
 
 .fork path {
   transform-box: fill-box;
 }
 
-html.motion .d-line {
-  opacity: 0;
-  transform: scaleY(0);
+html.motion .diagram.is-entered .d-line {
+  animation: mStemDraw var(--motion-flow) var(--ease-button) backwards;
+  animation-delay: calc(
+    var(--motion-stagger-diagram) * var(--i, 0) + var(--motion-lead-line)
+  );
   transform-origin: top center;
-  transition:
-    opacity var(--motion-fast) var(--motion-ease),
-    transform var(--motion-draw) var(--motion-ease);
-  transition-delay: calc(var(--motion-stagger) * var(--i, 0));
 }
 
-html.motion .d-line--x {
-  transform: scaleX(0);
+html.motion .diagram.is-entered .d-line--x {
+  animation-name: mForkDraw;
   transform-origin: left center;
 }
 
-html.motion .diagram.is-active .d-line {
-  opacity: 1;
-  transform: scaleY(1);
+@keyframes mFlowStem {
+  0%,
+  2% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  22% {
+    opacity: 1;
+    transform: translateY(70px);
+  }
+
+  24%,
+  100% {
+    opacity: 0;
+    transform: translateY(70px);
+  }
 }
 
-html.motion .diagram.is-active .d-line--x {
-  transform: scaleX(1);
+@keyframes mFlowLeft {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  29% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  38% {
+    opacity: 1;
+    transform: translate(calc(-1 * var(--fork-half)), 0);
+  }
+
+  48% {
+    opacity: 1;
+    transform: translate(calc(-1 * var(--fork-half)), 36px);
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(-1 * var(--fork-half)), 36px);
+  }
+}
+
+@keyframes mFlowRight {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  29% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  38% {
+    opacity: 1;
+    transform: translate(var(--fork-half), 0);
+  }
+
+  48% {
+    opacity: 1;
+    transform: translate(var(--fork-half), 36px);
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--fork-half), 36px);
+  }
+}
+
+@keyframes mPulseManager {
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  22% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  32%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes mPulseLeaf {
+  0%,
+  48% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+html.motion .diagram .flow-dot {
+  animation-duration: var(--motion-loop);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+html.motion .diagram .flow-dot--stem {
+  animation-name: mFlowStem;
+}
+
+html.motion .diagram .flow-dot--left {
+  animation-name: mFlowLeft;
+}
+
+html.motion .diagram .flow-dot--right {
+  animation-name: mFlowRight;
+}
+
+html.motion .diagram .node--manager::after {
+  animation: mPulseManager var(--motion-loop) linear infinite;
+  animation-play-state: paused;
+}
+
+html.motion .diagram .node--leaf::after {
+  animation: mPulseLeaf var(--motion-loop) linear infinite;
+  animation-play-state: paused;
+}
+
+html.motion .diagram.is-entered.is-inview.is-live .flow-dot,
+html.motion .diagram.is-entered.is-inview.is-live .node--manager::after,
+html.motion .diagram.is-entered.is-inview.is-live .node--leaf::after {
+  animation-play-state: running;
 }
 
 .btn:hover,
-html.motion .btn.reveal.is-in:hover,
-html.motion .btn:focus-visible,
-html.motion .btn.reveal.is-in:focus-visible {
-  transform: translateY(-2px);
+.nav-gh:hover,
+.theme-toggle:hover,
+html.motion .btn.reveal.is-in:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--color-shadow);
 }
 
-/* Entrance animations keep their fill state, so hover needs to win over it. */
-html.motion .btn.hero-enter:hover,
-html.motion .btn.hero-enter:focus-visible {
-  transform: translateY(-2px) !important;
+.btn:focus-visible,
+.nav-gh:focus-visible,
+.theme-toggle:focus-visible,
+html.motion .btn.reveal.is-in:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.btn:active,
+.nav-gh:active,
+.theme-toggle:active,
+html.motion .btn.reveal.is-in:active {
+  transform: scale(0.98);
+  transition-duration: var(--motion-press);
 }
 
 .card {
@@ -1106,8 +1351,7 @@ html.motion .card.is-in:focus-visible {
   transform: translateY(-4px);
 }
 
-.card:focus-visible .go svg,
-.row:focus-visible .go svg {
+.card:focus-visible .go svg {
   transform: translate(2px, -2px);
 }
 
@@ -1121,11 +1365,11 @@ html.motion .card.is-in:focus-visible {
   bottom: -3px;
   left: 0;
   height: 1px;
-  background: currentColor;
+  background: var(--color-accent);
   content: '';
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--motion-base) var(--motion-ease);
+  transition: transform var(--motion-underline) var(--ease-button);
 }
 
 .row:hover .row-name::after,
@@ -1153,6 +1397,28 @@ html.motion .portrait-chip:focus-visible {
   }
 }
 
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: mThemeReveal var(--motion-theme) var(--ease-theme) both;
+}
+
+@keyframes mThemeReveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+
+  to {
+    clip-path: circle(
+      var(--vt-radius, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1167,7 +1433,13 @@ html.motion .portrait-chip:focus-visible {
   }
 
   .scroll-progress,
-  .theme-veil {
+  .flow-dot,
+  .diagram .node::after {
     display: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

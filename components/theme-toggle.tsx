@@ -3,15 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { NAV, THEME_STORAGE_KEY } from '@/lib/content';
 
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void) => { finished: Promise<void> };
+};
+
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
-  const swapTimer = useRef<number | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'dark');
-    return () => {
-      if (swapTimer.current !== null) window.clearTimeout(swapTimer.current);
-    };
   }, []);
 
   const toggle = () => {
@@ -27,24 +28,30 @@ export function ThemeToggle() {
       setDark(next);
     };
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const doc = document as ViewTransitionDocument;
+    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       apply();
       return;
     }
 
-    if (swapTimer.current !== null) window.clearTimeout(swapTimer.current);
-    root.classList.add('theme-swap');
-    const half =
-      parseFloat(getComputedStyle(root).getPropertyValue('--motion-theme')) || 120;
-    swapTimer.current = window.setTimeout(() => {
-      apply();
-      window.requestAnimationFrame(() => root.classList.remove('theme-swap'));
-      swapTimer.current = null;
-    }, half);
+    const rect = buttonRef.current?.getBoundingClientRect();
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+    const radius = Math.ceil(
+      Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      ),
+    );
+    root.style.setProperty('--vt-x', `${x}px`);
+    root.style.setProperty('--vt-y', `${y}px`);
+    root.style.setProperty('--vt-radius', `${radius}px`);
+    doc.startViewTransition(apply);
   };
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       className="theme-toggle"
       aria-label={NAV.themeLabel}
