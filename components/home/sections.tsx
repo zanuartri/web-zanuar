@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Fragment } from 'react';
 import { ABOUT, FEATURED, HERO, OTHER, TOOLS } from '@/lib/content';
 import { motionStyle } from '@/lib/utils';
+import { DiagramFlow } from '@/components/motion/diagram-flow';
 
 function Arrow({ size = 12, width = 1.6 }: { size?: number; width?: number }) {
   return (
@@ -63,8 +64,6 @@ export function Hero() {
 }
 
 export function Featured() {
-  const { diagram } = FEATURED;
-
   return (
     <section className="wrap" id="work" aria-labelledby="work-title">
       <div className="featured">
@@ -99,67 +98,7 @@ export function Featured() {
             <Arrow width={1.4} />
           </a>
         </div>
-        <div className="diagram" role="img" aria-label={diagram.label}>
-          <span className="flow-dot flow-dot--stem" aria-hidden="true" />
-          <span className="flow-dot flow-dot--left" aria-hidden="true" />
-          <span className="flow-dot flow-dot--right" aria-hidden="true" />
-          <span
-            className="node node--orchestrator d-node"
-            style={motionStyle(0)}
-            tabIndex={0}
-          >
-            {diagram.orchestrator}
-          </span>
-          <span className="stem d-line" style={motionStyle(0)} aria-hidden="true" />
-          <span className="node node--manager d-node" style={motionStyle(1)} tabIndex={0}>
-            {diagram.manager}
-          </span>
-          <svg
-            className="fork"
-            viewBox="0 0 100 26"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              className="d-line d-line--x"
-              style={motionStyle(1)}
-              d="M16 10h68"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              className="d-line"
-              style={motionStyle(1)}
-              d="M16 10V26"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              className="d-line"
-              style={motionStyle(1)}
-              d="M84 10V26"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-          <div className="leaves">
-            <span className="node node--leaf d-node" style={motionStyle(2)} tabIndex={0}>
-              {diagram.worker}
-            </span>
-            <span className="node node--leaf d-node" style={motionStyle(2)} tabIndex={0}>
-              {diagram.reviewer}
-            </span>
-          </div>
-          <p className="diagram-note d-node" style={motionStyle(3)}>
-            {diagram.note}
-          </p>
-        </div>
+        <DiagramFlow />
       </div>
     </section>
   );
