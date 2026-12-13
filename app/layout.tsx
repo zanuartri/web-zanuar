@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Footer } from '@/components/footer';
+import { MotionLayer } from '@/components/motion/motion-layer';
 import { Nav } from '@/components/nav';
 import { NAV, SITE, THEME_STORAGE_KEY } from '@/lib/content';
 import './globals.css';
@@ -26,7 +27,7 @@ const dmMono = localFont({
   display: 'swap',
 });
 
-const themeScript = `(function(){var saved;try{saved=localStorage.getItem('${THEME_STORAGE_KEY}')}catch(e){}var dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';})();`;
+const themeScript = `(function(){var saved;try{saved=localStorage.getItem('${THEME_STORAGE_KEY}')}catch(e){}var dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://zanuar.dev'),
@@ -55,6 +56,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="text-ink">
+        <MotionLayer />
         <a className="skip" href="#main">
           {NAV.skip}
         </a>
