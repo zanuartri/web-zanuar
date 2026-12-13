@@ -1,124 +1,137 @@
+export const SITE = {
+  title: 'Zanuar · a field guide to coding with agents',
+  description:
+    'Small, friendly tools I build for the moments an agent gets stuck. zanuar-stack, router-mini, agent-memory and more.',
+} as const;
+
+export const THEME_STORAGE_KEY = 'zanuar-theme';
+
+export const LINKS = {
+  github: 'https://github.com/zanuartri',
+  zanuarStack: 'https://github.com/zanuartri/zanuar-stack',
+  routerMini: 'https://github.com/zanuartri/router-mini',
+  agentMemory: 'https://github.com/zanuartri/agent-memory',
+  herdrRig: 'https://github.com/zanuartri/herdr-rig',
+  webZanuar: 'https://github.com/zanuartri/web-zanuar',
+  email: 'mailto:triromadon@gmail.com',
+} as const;
+
+export const NAV = {
+  skip: 'Skip to content',
+  brand: 'zanuar',
+  mainLabel: 'Main',
+  links: [
+    { href: '#work', label: 'Work' },
+    { href: '#about', label: 'About' },
+  ],
+  github: 'GitHub',
+  themeLabel: 'Ganti tema',
+  themeTitle: {
+    light: 'Ganti tema, sekarang terang',
+    dark: 'Ganti tema, sekarang gelap',
+  },
+} as const;
+
 export const HERO = {
   title: 'A field guide to coding with agents.',
-  lead: 'Small, friendly tools I build for the moments an agent gets stuck.',
-  bubble: "hi, I'm Zanuar",
-  avatarAlt: 'Illustration of Zanuar',
+  lede: 'Small, friendly tools I build for the moments an agent gets stuck.',
+  firstCta: 'Explore work',
+  secondCta: 'Small tools',
+  bubble: "hi, i'm Zanuar",
+  avatarAlt: 'Illustrated portrait of Zanuar',
 } as const;
 
-export const GUIDE_SUMMARY =
-  'Five moments that break a coding session, and the tools I build for them.';
-
-export type GuideEntry = {
-  number: number;
-  title: string;
-  meta: string;
-  href: string;
-  metaStyle?: 'accent';
-};
-
-export const GUIDE_ENTRIES: readonly GuideEntry[] = [
-  {
-    number: 1,
-    title: 'When one agent isn’t enough',
-    meta: 'zanuar-stack',
-    href: '#zanuar-stack',
-    metaStyle: 'accent',
+export const FEATURED = {
+  eyebrow: 'Featured project',
+  title: 'zanuar-stack',
+  lede: 'Skills that let coding agents work as a team: an orchestrator, a manager for each repo, and a worker and reviewer per ticket.',
+  chips: ['Open source', 'Agent teams', 'Skills'],
+  cta: 'Open the repository',
+  href: LINKS.zanuarStack,
+  diagram: {
+    label:
+      'Diagram: one orchestrator hands tickets to a repo manager, which splits work between a worker and a reviewer.',
+    orchestrator: 'Orchestrator',
+    manager: 'Repo manager',
+    worker: 'Worker',
+    reviewer: 'Reviewer',
+    note: 'One manager per repo. One worker and one reviewer per ticket.',
   },
-  {
-    number: 2,
-    title: 'When it forgets how you work',
-    meta: 'Agent skills',
-    href: '#skills',
-  },
-  {
-    number: 3,
-    title: 'When it can’t reach your tools',
-    meta: 'Plugins and MCP',
-    href: '#plugins',
-  },
-  {
-    number: 4,
-    title: 'When the same steps repeat',
-    meta: 'CLI tools',
-    href: '#cli',
-  },
-  {
-    number: 5,
-    title: 'When your team works in Herdr',
-    meta: 'herdr-rig',
-    href: '#herdr',
-  },
-];
-
-export const ZANUAR_STACK = {
-  label: '01 / OPEN SOURCE',
-  title: 'When one agent isn’t enough.',
-  name: 'zanuar-stack',
-  pitch:
-    'An open-source skill pack that gives coding agents clear roles, from a worker and reviewer on one ticket to a manager per repo for larger jobs.',
-  diagramLabel: 'MULTI-REPO WORK',
-  diagramDescription:
-    'An orchestrator points one repo manager at each repo for multi-repo work. The manager coordinates a worker and a reviewer on one ticket.',
 } as const;
 
-export type ToolTag = 'Idea' | 'Open source';
-
-export type ToolCard = {
-  id: string;
-  number: number;
-  title: string;
-  tag: ToolTag;
+export type Tool = {
+  name: string;
   body: string;
-  bodyMobile: string;
-  visual: 'skills' | 'plugins' | 'cli' | 'herdr';
-  href?: string;
+  chips: readonly string[];
+  action: string;
+  ariaLabel: string;
+  href: string;
 };
 
-export const TOOL_CARDS: readonly ToolCard[] = [
-  {
-    id: 'skills',
-    number: 2,
-    title: 'When it forgets how you work.',
-    tag: 'Idea',
-    body: 'Agent skills that write your habits down once. First ideas: one that learns a repo’s conventions, one that reviews a diff before you commit.',
-    bodyMobile:
-      'Agent skills: one that learns a repo’s conventions, one that reviews a diff before you commit.',
-    visual: 'skills',
-  },
-  {
-    id: 'plugins',
-    number: 3,
-    title: 'When it can’t reach your tools.',
-    tag: 'Idea',
-    body: 'Claude Code plugins and MCP servers. First ideas: a plugin that shows which provider answered and what it cost, and an issue-to-branch server.',
-    bodyMobile:
-      'Plugins and MCP: a plugin that shows which provider answered and what it cost, and an issue-to-branch server.',
-    visual: 'plugins',
-  },
-  {
-    id: 'cli',
-    number: 4,
-    title: 'When the same steps repeat.',
-    tag: 'Idea',
-    body: 'Small command-line tools. First ideas: one that sums up what the agent changed, one that packs repo context for a prompt.',
-    bodyMobile:
-      'CLI tools: one that sums up what the agent changed, one that packs repo context for a prompt.',
-    visual: 'cli',
-  },
-  {
-    id: 'herdr',
-    number: 5,
-    title: 'When your team works in Herdr.',
-    tag: 'Open source',
-    body: 'herdr-rig gives a manager, workers and reviewers a shared workflow in Herdr.',
-    bodyMobile:
-      'herdr-rig coordinates tickets, workers and reviewers in a Herdr workspace.',
-    visual: 'herdr',
-    href: '/herdr-rig',
-  },
-];
+export const TOOLS = {
+  eyebrow: 'Small tools',
+  title: 'Run them locally',
+  lede: 'Two utilities that sit next to whatever agent I am using.',
+  cards: [
+    {
+      name: 'router-mini',
+      body: 'A small local OpenAI-compatible router for a few providers.',
+      chips: ['Open source', 'Routing'],
+      action: 'Repo',
+      ariaLabel: 'router-mini on GitHub',
+      href: LINKS.routerMini,
+    },
+    {
+      name: 'agent-memory',
+      body: 'Shared memory for coding agents, kept through hooks.',
+      chips: ['Open source', 'Memory'],
+      action: 'Repo',
+      ariaLabel: 'agent-memory on GitHub',
+      href: LINKS.agentMemory,
+    },
+  ] satisfies readonly Tool[],
+} as const;
+
+export type OtherWork = {
+  name: string;
+  kind: string;
+  ariaLabel: string;
+  href: string;
+};
+
+export const OTHER = {
+  eyebrow: 'Also on GitHub',
+  title: 'Other work',
+  rows: [
+    {
+      name: 'herdr-rig',
+      kind: 'Orchestration',
+      ariaLabel: 'herdr-rig on GitHub',
+      href: LINKS.herdrRig,
+    },
+    {
+      name: 'web-zanuar',
+      kind: 'This site',
+      ariaLabel: 'web-zanuar on GitHub',
+      href: LINKS.webZanuar,
+    },
+  ] satisfies readonly OtherWork[],
+} as const;
 
 export const ABOUT = {
-  title: 'Who’s writing this guide.',
+  title: 'About me',
   body: 'I started in software and quality engineering, where I learned to care about the things that break. These days I build tools for coding with agents, and I share them here as they ship.',
+} as const;
+
+export const FOOTER = {
+  title: 'If you build with agents too, come say hi.',
+  action: 'Email me',
+  meta: 'Zanuar, December 2026',
+} as const;
+
+export const NOT_FOUND = {
+  code: '404',
+  title: 'This page took a nap.',
+  body: 'The link might be old, or the page moved. The guide is still right here.',
+  action: 'Back to the guide',
 } as const;
