@@ -16,7 +16,7 @@
   --color-accent: #22523b;
   --color-accent-hover: #1b4432;
   --color-accent-tint: #e8eee7;
-  --color-row-tint: rgb(34 82 59 / 0.07);
+  --color-row-tint: rgb(34 82 59 / 0.04);
   --color-on-accent: #fffeFA;
   --color-on-ink: #fcfaf4;
   --color-focus: #171612;
@@ -35,13 +35,14 @@
   --motion-lead: 80ms;
   --motion-reduced: 1ms;
   --motion-button: 200ms;
-  --motion-row-hover: 260ms;
+  --motion-row-hover: var(--motion-button);
   --motion-press: 90ms;
   --motion-arrow: 220ms;
   --motion-node: 450ms;
   --motion-flow: 400ms;
   --motion-pulse: 600ms;
   --motion-loop: 4s;
+  --motion-flow-loop: 2.6s;
   --motion-stagger-diagram: 120ms;
   --motion-lead-line: 60ms;
   --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -70,7 +71,7 @@
   --color-accent: #8cbf96;
   --color-accent-hover: #a8d0af;
   --color-accent-tint: #1e2a21;
-  --color-row-tint: rgb(140 191 150 / 0.07);
+  --color-row-tint: rgb(140 191 150 / 0.04);
   --color-on-accent: #14120f;
   --color-on-ink: #100e0c;
   --color-focus: #f4efe5;
@@ -695,6 +696,7 @@ html.motion .diagram .node:focus-visible {
 
 .row {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 200px 18px;
   gap: 20px;
@@ -703,12 +705,13 @@ html.motion .diagram .node:focus-visible {
   padding: 10px 4px;
   border-bottom: 1px solid var(--color-line);
   text-decoration: none;
+  transition: transform var(--motion-button) var(--ease-button);
 }
 
 .row::before {
   position: absolute;
   content: '';
-  inset: -12px;
+  inset: 0;
   z-index: -1;
   border-radius: var(--radius-row-hover);
   background-color: var(--color-row-tint);
@@ -1235,7 +1238,7 @@ html.motion .diagram.is-entered .d-line {
 }
 
 html.motion .diagram .flow-dot {
-  animation-duration: var(--motion-loop);
+  animation-duration: var(--motion-flow-loop);
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   animation-play-state: paused;
@@ -1331,6 +1334,10 @@ html.motion .card.is-in:focus-visible {
   opacity: 1;
 }
 
+.row:focus-visible {
+  transform: translateY(-1px);
+}
+
 .row:focus-visible .row-name {
   color: var(--color-accent);
 }
@@ -1342,6 +1349,7 @@ html.motion .card.is-in:focus-visible {
 
 .row:focus-visible .go svg {
   color: var(--color-accent-hover);
+  transform: translate(4px, -4px);
 }
 
 @media (hover: hover) {
@@ -1349,9 +1357,12 @@ html.motion .card.is-in:focus-visible {
     opacity: 1;
   }
 
+  .row:hover {
+    transform: translateY(-1px);
+  }
+
   .row:hover .row-name {
     color: var(--color-accent);
-    transform: translateX(10px);
   }
 
   .row:hover .row-kind {
@@ -1361,15 +1372,7 @@ html.motion .card.is-in:focus-visible {
 
   .row:hover .go svg {
     color: var(--color-accent-hover);
-    transform: translate(6px, -6px) scale(1.1);
-  }
-
-  .row:focus-visible .row-name {
-    transform: translateX(10px);
-  }
-
-  .row:focus-visible .go svg {
-    transform: translate(6px, -6px) scale(1.1);
+    transform: translate(4px, -4px);
   }
 }
 
