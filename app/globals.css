@@ -35,7 +35,6 @@
   --motion-button: 200ms;
   --motion-press: 90ms;
   --motion-arrow: 220ms;
-  --motion-underline: 280ms;
   --motion-node: 450ms;
   --motion-flow: 400ms;
   --motion-pulse: 600ms;
@@ -451,7 +450,6 @@ a {
 }
 
 .diagram {
-  --fork-half: 15.5cqw;
   position: relative;
   container-type: inline-size;
   display: flex;
@@ -464,6 +462,7 @@ a {
 
 .node {
   position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -511,51 +510,60 @@ html.motion .diagram .node:focus-visible {
   font-size: 13px;
 }
 
+.stem,
+.fork {
+  opacity: 0;
+}
+
 .stem {
   width: 1px;
   height: 26px;
-  background-color: var(--color-connector);
-  transition: background-color var(--motion-button) var(--ease-button);
 }
 
 .fork {
   display: block;
   width: 62%;
   height: 26px;
-  color: var(--color-connector);
-  transition: color var(--motion-button) var(--ease-button);
 }
 
-.diagram:has(.node--manager:hover) .stem,
-.diagram:has(.node--manager:focus-visible) .stem {
-  background-color: var(--color-accent);
+.flow-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.diagram:has(.node--leaf:hover) .fork,
-.diagram:has(.node--leaf:focus-visible) .fork {
-  color: var(--color-accent);
+.flow-path {
+  fill: none;
+  stroke: var(--color-connector);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  transition: stroke var(--motion-button) var(--ease-button);
+}
+
+.diagram:has(.node--manager:hover) .flow-path--stem,
+.diagram:has(.node--manager:focus-visible) .flow-path--stem,
+.diagram:has(.node--leaf:hover) .flow-path--branch,
+.diagram:has(.node--leaf:focus-visible) .flow-path--branch {
+  stroke: var(--color-accent);
 }
 
 .flow-dot {
   position: absolute;
-  z-index: 1;
+  z-index: 0;
+  top: 0;
+  left: 0;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--color-accent);
   opacity: 0;
+  offset-path: var(--flow-path, none);
+  offset-rotate: 0deg;
   pointer-events: none;
-}
-
-.flow-dot--stem {
-  top: 62px;
-  left: calc(50% - 3px);
-}
-
-.flow-dot--left,
-.flow-dot--right {
-  top: 164px;
-  left: calc(50% - 3px);
 }
 
 .diagram .node--manager::after,
@@ -935,10 +943,6 @@ html.motion .diagram .node:focus-visible {
     width: 78%;
   }
 
-  .diagram {
-    --fork-half: 19.5cqw;
-  }
-
   .section {
     padding-top: 64px;
   }
@@ -1110,23 +1114,13 @@ html.motion .reveal.is-in {
   }
 }
 
-@keyframes mStemDraw {
+@keyframes mFlowDraw {
   from {
-    transform: scaleY(0);
+    stroke-dashoffset: 1;
   }
 
   to {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes mForkDraw {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
+    stroke-dashoffset: 0;
   }
 }
 
@@ -1140,118 +1134,72 @@ html.motion .diagram.is-entered .d-node {
   animation-delay: calc(var(--motion-stagger-diagram) * var(--i, 0));
 }
 
-.fork path {
-  transform-box: fill-box;
-}
-
 html.motion .diagram.is-entered .d-line {
-  animation: mStemDraw var(--motion-flow) var(--ease-button) backwards;
+  animation: mFlowDraw var(--motion-flow) var(--ease-button) backwards;
   animation-delay: calc(
     var(--motion-stagger-diagram) * var(--i, 0) + var(--motion-lead-line)
   );
-  transform-origin: top center;
-}
-
-html.motion .diagram.is-entered .d-line--x {
-  animation-name: mForkDraw;
-  transform-origin: left center;
 }
 
 @keyframes mFlowStem {
   0%,
   2% {
+    offset-distance: 0%;
     opacity: 0;
-    transform: translateY(0);
   }
 
-  5% {
+  4% {
     opacity: 1;
-    transform: translateY(0);
   }
 
-  22% {
+  40% {
+    offset-distance: 100%;
     opacity: 1;
-    transform: translateY(70px);
   }
 
-  24%,
+  43%,
   100% {
+    offset-distance: 100%;
     opacity: 0;
-    transform: translateY(70px);
   }
 }
 
-@keyframes mFlowLeft {
+@keyframes mFlowBranch {
   0%,
-  26% {
+  44% {
+    offset-distance: 0%;
     opacity: 0;
-    transform: translate(0, 0);
   }
 
-  29% {
+  46% {
     opacity: 1;
-    transform: translate(0, 0);
   }
 
-  38% {
+  85% {
+    offset-distance: 100%;
     opacity: 1;
-    transform: translate(calc(-1 * var(--fork-half)), 0);
   }
 
-  48% {
-    opacity: 1;
-    transform: translate(calc(-1 * var(--fork-half)), 36px);
-  }
-
-  50%,
+  88%,
   100% {
+    offset-distance: 100%;
     opacity: 0;
-    transform: translate(calc(-1 * var(--fork-half)), 36px);
-  }
-}
-
-@keyframes mFlowRight {
-  0%,
-  26% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-
-  29% {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-
-  38% {
-    opacity: 1;
-    transform: translate(var(--fork-half), 0);
-  }
-
-  48% {
-    opacity: 1;
-    transform: translate(var(--fork-half), 36px);
-  }
-
-  50%,
-  100% {
-    opacity: 0;
-    transform: translate(var(--fork-half), 36px);
   }
 }
 
 @keyframes mPulseManager {
   0%,
-  20% {
+  38% {
     opacity: 0;
     transform: scale(1);
   }
 
-  22% {
+  40% {
     opacity: 0.35;
     transform: scale(1);
   }
 
-  32%,
+  50%,
   100% {
     opacity: 0;
     transform: scale(1.14);
@@ -1260,17 +1208,17 @@ html.motion .diagram.is-entered .d-line--x {
 
 @keyframes mPulseLeaf {
   0%,
-  48% {
+  83% {
     opacity: 0;
     transform: scale(1);
   }
 
-  50% {
+  85% {
     opacity: 0.35;
     transform: scale(1);
   }
 
-  60%,
+  95%,
   100% {
     opacity: 0;
     transform: scale(1.14);
@@ -1288,12 +1236,9 @@ html.motion .diagram .flow-dot--stem {
   animation-name: mFlowStem;
 }
 
-html.motion .diagram .flow-dot--left {
-  animation-name: mFlowLeft;
-}
-
+html.motion .diagram .flow-dot--left,
 html.motion .diagram .flow-dot--right {
-  animation-name: mFlowRight;
+  animation-name: mFlowBranch;
 }
 
 html.motion .diagram .node--manager::after {
@@ -1356,25 +1301,12 @@ html.motion .card.is-in:focus-visible {
 }
 
 .row-name {
-  position: relative;
+  transition: color var(--motion-button) var(--ease-button);
 }
 
-.row-name::after {
-  position: absolute;
-  right: 0;
-  bottom: -3px;
-  left: 0;
-  height: 1px;
-  background: var(--color-accent);
-  content: '';
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--motion-underline) var(--ease-button);
-}
-
-.row:hover .row-name::after,
-.row:focus-visible .row-name::after {
-  transform: scaleX(1);
+.row:hover .row-name,
+.row:focus-visible .row-name {
+  color: var(--color-accent);
 }
 
 .portrait img,
