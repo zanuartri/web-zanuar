@@ -16,12 +16,14 @@
   --color-accent: #22523b;
   --color-accent-hover: #1b4432;
   --color-accent-tint: #e8eee7;
+  --color-row-tint: rgb(34 82 59 / 0.07);
   --color-on-accent: #fffeFA;
   --color-on-ink: #fcfaf4;
   --color-focus: #171612;
 
   --radius-lg: 32px;
   --radius-md: 24px;
+  --radius-row-hover: 10px;
   --radius-pill: 999px;
 
   --motion-fast: 150ms;
@@ -33,6 +35,7 @@
   --motion-lead: 80ms;
   --motion-reduced: 1ms;
   --motion-button: 200ms;
+  --motion-row-hover: 260ms;
   --motion-press: 90ms;
   --motion-arrow: 220ms;
   --motion-node: 450ms;
@@ -67,6 +70,7 @@
   --color-accent: #8cbf96;
   --color-accent-hover: #a8d0af;
   --color-accent-tint: #1e2a21;
+  --color-row-tint: rgb(140 191 150 / 0.07);
   --color-on-accent: #14120f;
   --color-on-ink: #100e0c;
   --color-focus: #f4efe5;
@@ -690,6 +694,7 @@ html.motion .diagram .node:focus-visible {
 }
 
 .row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 200px 18px;
   gap: 20px;
@@ -700,13 +705,16 @@ html.motion .diagram .node:focus-visible {
   text-decoration: none;
 }
 
-.row .go svg {
-  transition: transform var(--motion-arrow) var(--ease-button);
-}
-
-.row:hover .go svg,
-.row:focus-visible .go svg {
-  transform: translate(3px, -3px);
+.row::before {
+  position: absolute;
+  content: '';
+  inset: -12px;
+  z-index: -1;
+  border-radius: var(--radius-row-hover);
+  background-color: var(--color-row-tint);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-row-hover) var(--ease-button);
 }
 
 .row-name {
@@ -718,6 +726,7 @@ html.motion .diagram .node:focus-visible {
 
 .row-kind {
   color: var(--color-ink-muted);
+  opacity: 0.92;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -1301,12 +1310,67 @@ html.motion .card.is-in:focus-visible {
 }
 
 .row-name {
-  transition: color var(--motion-button) var(--ease-button);
+  transition:
+    color var(--motion-row-hover) var(--ease-button),
+    transform var(--motion-row-hover) var(--ease-button);
 }
 
-.row:hover .row-name,
+.row-kind {
+  transition:
+    color var(--motion-row-hover) var(--ease-button),
+    opacity var(--motion-row-hover) var(--ease-button);
+}
+
+.row .go svg {
+  transition:
+    color var(--motion-row-hover) var(--ease-button),
+    transform var(--motion-row-hover) var(--ease-button);
+}
+
+.row:focus-visible::before {
+  opacity: 1;
+}
+
 .row:focus-visible .row-name {
   color: var(--color-accent);
+}
+
+.row:focus-visible .row-kind {
+  color: var(--color-ink);
+  opacity: 1;
+}
+
+.row:focus-visible .go svg {
+  color: var(--color-accent-hover);
+}
+
+@media (hover: hover) {
+  .row:hover::before {
+    opacity: 1;
+  }
+
+  .row:hover .row-name {
+    color: var(--color-accent);
+    transform: translateX(10px);
+  }
+
+  .row:hover .row-kind {
+    color: var(--color-ink);
+    opacity: 1;
+  }
+
+  .row:hover .go svg {
+    color: var(--color-accent-hover);
+    transform: translate(6px, -6px) scale(1.1);
+  }
+
+  .row:focus-visible .row-name {
+    transform: translateX(10px);
+  }
+
+  .row:focus-visible .go svg {
+    transform: translate(6px, -6px) scale(1.1);
+  }
 }
 
 .portrait img,
