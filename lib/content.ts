@@ -169,14 +169,6 @@ export const STACK_TOOLS: readonly StackTool[] = [
     href: 'https://claude.ai',
   },
   {
-    name: 'OpenCode Go',
-    kind: 'Paket Go',
-    usedFor: 'Memakai beberapa model open source lewat satu langganan untuk proyek agent saya.',
-    drawback: 'Daftar modelnya bisa berubah, dan kuotanya juga dibatasi.',
-    action: 'Buka OpenCode',
-    href: 'https://opencode.ai/go',
-  },
-  {
     name: 'ChatGPT',
     kind: 'Paket Plus',
     usedFor: 'Membuat gambar, dan ngoding lewat Codex.',
@@ -184,6 +176,30 @@ export const STACK_TOOLS: readonly StackTool[] = [
       'Kuota ChatGPT dan Codex digabung, jadi memakai yang satu mengurangi jatah yang lain.',
     action: 'Buka ChatGPT',
     href: 'https://chatgpt.com',
+  },
+  {
+    name: 'OpenCode Go',
+    kind: 'Langganan model AI',
+    usedFor: 'Memakai beberapa model open source lewat satu langganan untuk proyek agent saya.',
+    drawback: 'Daftar modelnya bisa berubah, dan kuotanya juga dibatasi.',
+    action: 'Buka OpenCode',
+    href: 'https://opencode.ai/go',
+  },
+  {
+    name: 'Command Code Go',
+    kind: 'Coding agent',
+    usedFor: 'Coding agent di terminal, sebagai pilihan lain selain Claude dan Codex.',
+    drawback: 'Paket ini bisa menampilkan iklan, dan pemakaiannya dibatasi per 5 jam dan per minggu.',
+    action: 'Buka Command Code',
+    href: 'https://commandcode.ai',
+  },
+  {
+    name: 'OpenRouter',
+    kind: 'API model AI',
+    usedFor: 'Memanggil banyak model AI lewat satu API untuk proyek saya.',
+    drawback: 'Ada biaya tambahan setiap membeli kredit.',
+    action: 'Buka OpenRouter',
+    href: 'https://openrouter.ai',
   },
 ];
 

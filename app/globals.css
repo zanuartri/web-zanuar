@@ -858,7 +858,7 @@ html.motion .diagram .node:focus-visible {
 
 .stack-item {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 200px;
+  grid-template-columns: 220px minmax(0, 1fr) 210px;
   gap: 32px;
   align-items: start;
   padding: 28px;
@@ -894,6 +894,11 @@ html.motion .diagram .node:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.stack-action .btn {
+  padding: 0 16px;
+  white-space: nowrap;
 }
 
 .affiliate-label {
