@@ -4,6 +4,7 @@ import { Arrow } from '@/components/arrow';
 import { Logo } from '@/components/tools/logo';
 import { VoiceDiagram } from '@/components/tools/voice-diagram';
 import { STACK_FEATURED, STACK_GROUPS, TOOLS_PAGE, type StackTool } from '@/lib/content';
+import { hasLogoFiles } from '@/lib/logo-files';
 import { cn, motionStyle } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -68,7 +69,7 @@ function ToolCard({ tool, id, index }: { tool: StackTool; id: string; index: num
       {...linkProps(tool)}
     >
       <h3 id={id} className="tool-name">
-        {tool.logo ? <Logo logo={tool.logo} alt={tool.name} /> : tool.name}
+        {hasLogoFiles(tool.logo) ? <Logo logo={tool.logo} alt={tool.name} /> : tool.name}
       </h3>
       <div id={`${id}-about`}>
         <p>{tool.body}</p>

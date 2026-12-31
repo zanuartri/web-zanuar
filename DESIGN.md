@@ -76,8 +76,9 @@ so keep both facts when rewording.
 
 Logos are official files in `public/logos/`, unaltered, one for each theme.
 Claude and ChatGPT show their name as text, because Anthropic and OpenAI ask for
-approval before their logos are used. With approval, add the two files and one
-`logo:` line in `STACK_GROUPS`.
+approval before their logos are used. A card switches from name to logo at build
+time once both of its files exist: `claude-light.svg` and `claude-dark.svg`, or
+`chatgpt-light.svg` and `chatgpt-dark.svg`. Use the version that includes the name.
 
 Header anchors: brand to `/#top`, Work to `/#work`, About to `/#about`, GitHub to
 the profile, then the 44x44 theme toggle. The theme boot script runs in

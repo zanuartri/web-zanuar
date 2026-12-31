@@ -859,6 +859,11 @@ html.motion .diagram .node:focus-visible {
   min-height: 44px;
 }
 
+.tool-name img {
+  object-fit: contain;
+  object-position: left center;
+}
+
 .logo-on-dark,
 :root[data-theme='dark'] .logo-on-light {
   display: none;

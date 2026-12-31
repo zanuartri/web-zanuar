@@ -140,7 +140,11 @@ export const ELEVENLABS_AFFILIATE_URL: string = '';
 
 export type ToolLogo = { onLight: string; onDark: string; width: number; height: number };
 
-/** Expects public/logos/{file}-light.svg and {file}-dark.svg, official and unaltered. */
+/**
+ * Reads public/logos/{file}-light.svg and {file}-dark.svg, official and unaltered.
+ * The card shows the tool name as text until both files exist. The logo keeps its
+ * proportions inside the given width and height.
+ */
 const logo = (file: string, width: number, height: number): ToolLogo => ({
   onLight: `/logos/${file}-light.svg`,
   onDark: `/logos/${file}-dark.svg`,
@@ -150,8 +154,7 @@ const logo = (file: string, width: number, height: number): ToolLogo => ({
 
 export type StackTool = {
   name: string;
-  /** Leave out to show the name as text, as for brands that ask for approval first. */
-  logo?: ToolLogo;
+  logo: ToolLogo;
   plan: string;
   body: string;
   drawback?: string;
@@ -178,6 +181,8 @@ export const STACK_GROUPS: readonly StackGroup[] = [
     items: [
       {
         name: 'Claude',
+        // Files not included: Anthropic asks for approval before its logo is used.
+        logo: logo('claude', 200, 32),
         plan: 'Paket Pro',
         body: 'Buat coding bareng agent.',
         drawback: 'Sering kena limit.',
@@ -185,6 +190,8 @@ export const STACK_GROUPS: readonly StackGroup[] = [
       },
       {
         name: 'ChatGPT',
+        // Files not included: OpenAI asks for permission before its logo is used.
+        logo: logo('chatgpt', 200, 32),
         plan: 'Paket Plus',
         body: 'Buat bikin gambar, sama coding pakai Codex.',
         drawback: 'Limit ChatGPT dan Codex digabung.',
