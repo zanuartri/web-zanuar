@@ -183,7 +183,7 @@ export const STACK_GROUPS: readonly StackGroup[] = [
         name: 'Claude',
         logo: logo('claude', 146, 32),
         plan: 'Paket Pro',
-        body: 'Buat coding bareng agent.',
+        body: 'Model dan agent utama saya.',
         drawback: 'Gak punya image generation, jadi gak bisa bikin gambar.',
         href: 'https://claude.ai',
       },
@@ -211,7 +211,7 @@ export const STACK_GROUPS: readonly StackGroup[] = [
         name: 'OpenCode Go',
         logo: logo('opencode', 145, 26),
         plan: 'Paket Go',
-        body: 'Cuma bayar $10 sebulan bisa pakai 34 model open-weight, limit tiap model sampai setara $200.',
+        body: 'Cuma bayar $10 sebulan bisa pakai banyak model open-weight.',
         href: 'https://opencode.ai/go',
       },
       {
@@ -246,9 +246,6 @@ export const TOOLS_PAGE = {
     outputs: ['Shorts 1', 'Shorts 2', 'Shorts 3'],
     note: 'Satu rekaman buat banyak Shorts.',
   },
-  /** Required by the ElevenLabs affiliate terms wherever its name or logo is shown. */
-  trademark:
-    'ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. zanuar.dev is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program. Other names and logos belong to their owners.',
 } as const;
 
 export const NOT_FOUND = {

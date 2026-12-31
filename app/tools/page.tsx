@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { Fragment } from 'react';
 import { Arrow } from '@/components/arrow';
 import { Logo } from '@/components/tools/logo';
 import { VoiceDiagram } from '@/components/tools/voice-diagram';
@@ -92,18 +93,27 @@ function ToolCard({ tool, id, index }: { tool: StackTool; id: string; index: num
 }
 
 export default function ToolsPage() {
+  const titleWords = TOOLS_PAGE.title.split(' ');
+
   return (
     <main id="main" lang={TOOLS_PAGE.lang}>
       <section className="wrap tools-hero">
         <div>
-          <h1 className="hero-enter" style={motionStyle(0)}>
-            {TOOLS_PAGE.title}
+          <h1>
+            {titleWords.map((word, index) => (
+              <Fragment key={word}>
+                {index > 0 ? ' ' : null}
+                <span className="hero-enter hero-word" style={motionStyle(index)}>
+                  {word}
+                </span>
+              </Fragment>
+            ))}
           </h1>
-          <p className="hero-lede hero-enter" style={motionStyle(1)}>
+          <p className="hero-lede hero-enter" style={motionStyle(titleWords.length + 1)}>
             {TOOLS_PAGE.lede}
           </p>
         </div>
-        <figure className="portrait hero-enter" style={motionStyle(2)}>
+        <figure className="portrait hero-enter" style={motionStyle(titleWords.length)}>
           <Image
             src="/avatar.png"
             alt={TOOLS_PAGE.avatarAlt}
@@ -112,7 +122,10 @@ export default function ToolsPage() {
             unoptimized
             priority
           />
-          <figcaption className="portrait-chip hero-enter" style={motionStyle(3)}>
+          <figcaption
+            className="portrait-chip hero-enter"
+            style={motionStyle(titleWords.length + 2)}
+          >
             {TOOLS_PAGE.bubble}
           </figcaption>
         </figure>
@@ -139,11 +152,6 @@ export default function ToolsPage() {
           </div>
         </section>
       ))}
-      <div className="wrap">
-        <p className="trademark" lang="en">
-          {TOOLS_PAGE.trademark}
-        </p>
-      </div>
     </main>
   );
 }

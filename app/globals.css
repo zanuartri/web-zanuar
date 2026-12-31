@@ -942,13 +942,6 @@ html.motion .diagram .node:focus-visible {
   font-size: 15px;
 }
 
-.trademark {
-  max-width: 80ch;
-  margin-top: 56px;
-  color: var(--color-ink-muted);
-  font-size: 13px;
-}
-
 @media (max-width: 1199px) {
   .wrap {
     width: calc(100% - 64px);
