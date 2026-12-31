@@ -652,7 +652,6 @@ html.motion .diagram .node:focus-visible {
 }
 
 .card p {
-  max-width: 34ch;
   color: var(--color-ink-soft);
   font-size: 16px;
   line-height: 1.5;
@@ -836,6 +835,11 @@ html.motion .diagram .node:focus-visible {
   letter-spacing: -0.028em;
 }
 
+.tools-hero .hero-lede {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
 .tool-action {
   display: flex;
   flex-wrap: wrap;
@@ -874,7 +878,6 @@ html.motion .diagram .node:focus-visible {
 }
 
 .tool-drawback {
-  max-width: 44ch;
   margin-top: 10px;
   color: var(--color-ink-muted);
   font-size: 16px;
