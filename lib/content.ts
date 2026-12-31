@@ -19,10 +19,11 @@ export const LINKS = {
 export const NAV = {
   skip: 'Skip to content',
   brand: 'zanuar',
+  home: '/#top',
   mainLabel: 'Main',
   links: [
-    { href: '#work', label: 'Work' },
-    { href: '#about', label: 'About' },
+    { href: '/#work', label: 'Work' },
+    { href: '/#about', label: 'About' },
   ],
   github: 'GitHub',
   themeLabel: 'Ganti tema',
@@ -126,7 +127,125 @@ export const ABOUT = {
 export const FOOTER = {
   title: 'If you build with agents too, come say hi.',
   action: 'Email me',
+  tools: { href: '/tools', label: 'Tools I use' },
   meta: 'Zanuar, December 2026',
+} as const;
+
+/**
+ * Paste the ElevenLabs referral link from PartnerStack between the quotes.
+ * While this is empty, /tools links to the plain ElevenLabs site and shows no
+ * affiliate label or thank-you note.
+ */
+export const ELEVENLABS_AFFILIATE_URL: string = '';
+
+export type ToolLogo = { onLight: string; onDark: string; width: number; height: number };
+
+/**
+ * Reads public/logos/{file}-light.svg and {file}-dark.svg, official and unaltered.
+ * The card shows the tool name as text until both files exist. The logo keeps its
+ * proportions inside the given width and height.
+ */
+const logo = (file: string, width: number, height: number): ToolLogo => ({
+  onLight: `/logos/${file}-light.svg`,
+  onDark: `/logos/${file}-dark.svg`,
+  width,
+  height,
+});
+
+export type StackTool = {
+  name: string;
+  logo: ToolLogo;
+  plan: string;
+  body: string;
+  drawback?: string;
+  href: string;
+  /** Set only for an active referral link. It replaces `href` and is labelled. */
+  affiliateUrl?: string;
+};
+
+export const STACK_FEATURED = {
+  name: 'ElevenLabs',
+  logo: logo('elevenlabs', 231, 30),
+  title: 'Buat voice over Shorts',
+  body: 'Cukup rekam suara sekali, sisanya pakai AI.',
+  drawback: 'Clone suara cuma ada di paket berbayar.',
+  href: 'https://elevenlabs.io',
+  affiliateUrl: ELEVENLABS_AFFILIATE_URL,
+} as const;
+
+export type StackGroup = { title: string; items: readonly StackTool[] };
+
+export const STACK_GROUPS: readonly StackGroup[] = [
+  {
+    title: 'AI buat coding',
+    items: [
+      {
+        name: 'Claude',
+        logo: logo('claude', 146, 32),
+        plan: 'Paket Pro',
+        body: 'Model dan agent utama saya.',
+        drawback: 'Gak punya image generation, jadi gak bisa bikin gambar.',
+        href: 'https://claude.ai',
+      },
+      {
+        name: 'ChatGPT',
+        logo: logo('chatgpt', 136, 33),
+        plan: 'Paket Plus',
+        body: 'Buat bikin gambar, sama coding pakai Codex.',
+        drawback: 'Gak secerdas Claude, sama lebih sering kena limit.',
+        href: 'https://chatgpt.com',
+      },
+    ],
+  },
+  {
+    title: 'Akses banyak model',
+    items: [
+      {
+        name: 'Command Code Go',
+        logo: logo('command-code', 216, 40),
+        plan: 'Paket Go',
+        body: 'Cuma bayar $1 bisa pakai banyak model setara $10.',
+        href: 'https://commandcode.ai',
+      },
+      {
+        name: 'OpenCode Go',
+        logo: logo('opencode', 145, 26),
+        plan: 'Paket Go',
+        body: 'Cuma bayar $10 sebulan bisa pakai banyak model open-weight.',
+        href: 'https://opencode.ai/go',
+      },
+      {
+        name: 'OpenRouter',
+        logo: logo('openrouter', 175, 32),
+        plan: 'API',
+        body: 'Satu API key buat banyak model, bayar sesuai pemakaian (pay-as-you-go).',
+        href: 'https://openrouter.ai',
+      },
+    ],
+  },
+];
+
+/** To switch /tools to English, translate this and the STACK_ data, then set `lang`. */
+export const TOOLS_PAGE = {
+  lang: 'id',
+  metaTitle: 'Tools yang saya pakai · Zanuar',
+  metaDescription: 'Tools yang saya pakai buat coding sama bikin konten.',
+  bubble: 'hai, saya Zanuar',
+  avatarAlt: 'Ilustrasi Zanuar',
+  title: 'Tools yang saya pakai',
+  lede: 'Buat coding sama bikin konten. Kalau ada minusnya, saya tulis juga.',
+  openLabel: 'Buka',
+  affiliateLabel: 'link affiliate',
+  thanks: 'Kalau mau langganan, pakai link ini ya. Lumayan buat support saya bikin konten.',
+  /** The ElevenLabs terms ask for both facts here: independent affiliate, may be compensated. */
+  disclosure: 'Saya affiliate independen ElevenLabs, jadi bisa dapat imbalan dari link ini.',
+  diagram: {
+    label: 'Diagram: rekam suara sekali, jadi suara AI, lalu dipakai buat tiga Shorts.',
+    record: 'Rekam sekali',
+    voice: 'Suara AI',
+    outputs: ['Shorts 1', 'Shorts 2', 'Shorts 3'],
+    note: 'Satu rekaman buat banyak Shorts.',
+  },
 } as const;
 
 export const NOT_FOUND = {

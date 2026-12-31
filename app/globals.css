@@ -652,7 +652,6 @@ html.motion .diagram .node:focus-visible {
 }
 
 .card p {
-  max-width: 34ch;
   color: var(--color-ink-soft);
   font-size: 16px;
   line-height: 1.5;
@@ -773,6 +772,25 @@ html.motion .diagram .node:focus-visible {
   margin-top: 24px;
 }
 
+.foot-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
+.foot-link:hover {
+  color: var(--color-accent);
+}
+
 .foot-meta {
   padding-bottom: 6px;
   color: var(--color-ink-muted);
@@ -801,6 +819,127 @@ html.motion .diagram .node:focus-visible {
   max-width: 52ch;
   color: var(--color-ink-soft);
   font-size: 17px;
+}
+
+.tools-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 72px;
+  align-items: center;
+  padding: 56px 0 72px;
+}
+
+.tools-hero h1 {
+  max-width: 12ch;
+  font-size: 72px;
+  letter-spacing: -0.028em;
+}
+
+.tools-hero .hero-lede {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+.tool-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.tools-featured .btn {
+  margin-top: 0;
+}
+
+.tools-featured h2 {
+  margin-top: 22px;
+  font-size: 44px;
+}
+
+.tool-name {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.tool-name img {
+  object-fit: contain;
+  object-position: left center;
+}
+
+.logo-on-dark,
+:root[data-theme='dark'] .logo-on-light {
+  display: none;
+}
+
+:root[data-theme='dark'] .logo-on-dark {
+  display: block;
+}
+
+.tool-drawback {
+  margin-top: 10px;
+  color: var(--color-ink-muted);
+  font-size: 16px;
+}
+
+.thanks {
+  max-width: 52ch;
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-tint);
+  font-size: 16px;
+}
+
+.thanks-note {
+  margin-top: 6px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.voice-stem {
+  width: 1px;
+  height: 22px;
+  background: var(--color-connector);
+}
+
+.voice-wave {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 14px 0;
+  color: var(--color-accent);
+}
+
+.voice-fork {
+  width: 66.6%;
+  max-width: 200px;
+  height: 18px;
+  border: 1px solid var(--color-connector);
+  border-bottom: 0;
+}
+
+.voice .leaves {
+  width: 100%;
+  max-width: 300px;
+  gap: 8px;
+}
+
+.voice .node--leaf {
+  flex: 1;
+  padding: 0 8px;
+}
+
+.card-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card .tool-drawback {
+  margin-top: 8px;
+  color: var(--color-ink-muted);
+  font-size: 15px;
 }
 
 @media (max-width: 1199px) {
@@ -835,6 +974,28 @@ html.motion .diagram .node:focus-visible {
 
   .foot h2 {
     font-size: 34px;
+  }
+
+  .tools-hero {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 48px;
+    padding: 40px 0 56px;
+  }
+
+  .tools-hero h1 {
+    font-size: 60px;
+  }
+
+  .tools-featured {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .tools-featured h2 {
+    font-size: 38px;
+  }
+
+  .card-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1005,6 +1166,47 @@ html.motion .diagram .node:focus-visible {
     font-size: 17px;
   }
 
+  .tools-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 0 40px;
+  }
+
+  .tools-hero h1 {
+    max-width: none;
+    font-size: 46px;
+  }
+
+  .tools-hero .portrait {
+    width: 132px;
+    margin: 0;
+  }
+
+  .tools-hero .portrait::after {
+    inset: 8px -6px -8px 6px;
+    border-radius: var(--radius-md);
+  }
+
+  .tools-hero .portrait img {
+    border-radius: var(--radius-md);
+  }
+
+  .tools-hero .portrait-chip {
+    top: 24px;
+    right: auto;
+    left: calc(100% - 12px);
+    white-space: nowrap;
+  }
+
+  .tools-featured,
+  .card-grid--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tools-featured h2 {
+    font-size: 34px;
+  }
+
   .foot {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -1018,6 +1220,10 @@ html.motion .diagram .node:focus-visible {
   .foot .btn {
     width: auto;
     align-self: flex-start;
+  }
+
+  .foot-side {
+    align-items: flex-start;
   }
 
   .foot-meta {

@@ -9,7 +9,8 @@ decisions, and `QA-rev-04.md` for measured accessibility results. The
 `.figcraft` file is the editable visual reference. rev-02 and rev-03 are
 history.
 
-The site is one page. There are no project detail routes or retired project names.
+The site is the homepage plus `/tools`. There are no project detail routes or
+retired project names.
 
 ## Tokens
 
@@ -58,9 +59,28 @@ duration in a component.
 4. Other work: two compact rows, `herdr-rig` (Orchestration) and `web-zanuar`
    (This site). Each row is one `<a>` to its repo.
 5. About band on `--color-sunken`.
-6. Footer: one line, email CTA, "Zanuar, December 2026".
+6. Footer: one line, email CTA, "Tools I use" link to `/tools`, "Zanuar,
+   December 2026".
 
-Header anchors: brand to `#top`, Work to `#work`, About to `#about`, GitHub to
+`/tools` is in Indonesian (`lang="id"` on `main`):
+
+1. Hero: h1, one lede and the portrait, small on phones so the h1 stays in view.
+2. Featured: ElevenLabs with the "Rekam sekali" to Shorts diagram.
+3. Two groups of cards. Each card is one `<a>` with the tool's logo or name, one
+   use, an optional drawback, a chip and a "Buka" action.
+
+Copy is short everyday Indonesian with the usual English tech words. A tool with
+an `affiliateUrl` gets the "link affiliate" chip. The featured tool also gets the
+support note, and the disclosure line in it is required by the ElevenLabs terms,
+so keep both facts when rewording.
+
+Logos are official files in `public/logos/`, unaltered, one for each theme.
+Claude uses the Slate and Ivory lockups from Anthropic's press kit; ChatGPT uses
+the black and white lockups from OpenAI's brand assets. A card shows its name as
+text until both of its files exist: `claude-light.svg` and `claude-dark.svg`, or
+`chatgpt-light.svg` and `chatgpt-dark.svg`. Use the version that includes the name.
+
+Header anchors: brand to `/#top`, Work to `/#work`, About to `/#about`, GitHub to
 the profile, then the 44x44 theme toggle. The theme boot script runs in
 `<head>` before CSS paint; the toggle stores `zanuar-theme` as `light` or
 `dark` and exposes `aria-pressed`.
