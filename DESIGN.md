@@ -62,10 +62,18 @@ duration in a component.
 6. Footer: one line, email CTA, "Tools I use" link to `/tools`, "Zanuar,
    December 2026".
 
-`/tools` is in Indonesian (`lang="id"` on `main`): h1, lede, then one surface
-card per tool with its use, one drawback and one button. A tool with an
-`affiliateUrl` gets the accent button, the "link affiliate" label beside it and
-the disclosure above the list. No third-party logos.
+`/tools` is in Indonesian (`lang="id"` on `main`):
+
+1. Hero: h1, one lede and the portrait, small on phones so the h1 stays in view.
+2. Featured: `ElevenLabs` with the "Rekam sekali" to Shorts diagram.
+3. Two groups of cards, each card one `<a>` with a line icon, one use, one
+   drawback, a chip and a "Buka" action.
+
+A tool with an `affiliateUrl` gets the "link affiliate" chip. The featured tool
+also gets the thank-you note, and the disclosure line in it is required by the
+ElevenLabs terms, so keep both facts when rewording. ElevenLabs is the only
+third-party logo: official black and white files in `public/logos/`, unaltered,
+with clear space equal to the logo height. The other tools use our own icons.
 
 Header anchors: brand to `/#top`, Work to `/#work`, About to `/#about`, GitHub to
 the profile, then the 44x44 theme toggle. The theme boot script runs in

@@ -11,7 +11,8 @@ https://zanuar.dev.
 ## Layout
 
 - `app/page.tsx`: composes the homepage sections.
-- `app/tools/page.tsx`: `/tools`, the tools Zanuar uses; data in `STACK_TOOLS`.
+- `app/tools/page.tsx`: `/tools`, the tools Zanuar uses; data in
+  `STACK_FEATURED` and `STACK_GROUPS`.
 - `app/layout.tsx`: local fonts, metadata, theme boot script, `Nav`/`Footer`; imports `app/globals.css`.
 - `app/globals.css`: design tokens, base type, focus ring, reduced-motion rules.
 - `lib/content.ts`: all copy, links and structured data (hero, featured, tools, other work, about, footer, 404).

@@ -134,90 +134,111 @@ export const FOOTER = {
 /**
  * Paste the ElevenLabs referral link from PartnerStack between the quotes.
  * While this is empty, /tools links to the plain ElevenLabs site and shows no
- * affiliate label or disclosure.
+ * affiliate label or thank-you note.
  */
 export const ELEVENLABS_AFFILIATE_URL: string = '';
 
+export type ToolIconName = 'agent' | 'image' | 'terminal' | 'layers' | 'api';
+
 export type StackTool = {
   name: string;
-  kind: string;
-  usedFor: string;
+  /** Own line icon. Most brands ask for approval before their logo is shown. */
+  icon?: ToolIconName;
+  plan: string;
+  body: string;
   drawback: string;
-  action: string;
   href: string;
   /** Set only for an active referral link. It replaces `href` and is labelled. */
   affiliateUrl?: string;
 };
 
-export const STACK_TOOLS: readonly StackTool[] = [
+export const STACK_FEATURED: StackTool = {
+  name: 'ElevenLabs',
+  plan: 'Suara AI',
+  body: 'Suara saya cukup direkam sekali, lalu dipakai lagi untuk voice-over Shorts berikutnya.',
+  drawback: 'Tapi clone suara baru tersedia di paket berbayar.',
+  href: 'https://elevenlabs.io',
+  affiliateUrl: ELEVENLABS_AFFILIATE_URL,
+};
+
+export type StackGroup = { title: string; items: readonly StackTool[] };
+
+export const STACK_GROUPS: readonly StackGroup[] = [
   {
-    name: 'ElevenLabs',
-    kind: 'Suara AI',
-    usedFor:
-      'Voice-over di Shorts saya. Suara saya cukup direkam sekali, lalu dipakai lagi di video berikutnya.',
-    drawback: 'Clone suara baru tersedia di paket berbayar.',
-    action: 'Buka ElevenLabs',
-    href: 'https://elevenlabs.io',
-    affiliateUrl: ELEVENLABS_AFFILIATE_URL,
+    title: 'Teman ngoding',
+    items: [
+      {
+        name: 'Claude',
+        icon: 'agent',
+        plan: 'Paket Pro',
+        body: 'Buat ngoding bareng agent, termasuk untuk tool yang saya bagikan di situs ini.',
+        drawback: 'Tapi kuotanya dibatasi per 5 jam dan per minggu, dan saya sering mentok.',
+        href: 'https://claude.ai',
+      },
+      {
+        name: 'ChatGPT',
+        icon: 'image',
+        plan: 'Paket Plus',
+        body: 'Buat bikin gambar, dan ngoding lewat Codex.',
+        drawback: 'Tapi kuota ChatGPT dan Codex jadi satu.',
+        href: 'https://chatgpt.com',
+      },
+      {
+        name: 'Command Code Go',
+        icon: 'terminal',
+        plan: 'Coding agent',
+        body: 'Pilihan lain di terminal, selain Claude dan Codex.',
+        drawback: 'Tapi paket ini bisa menampilkan iklan, dan dibatasi per 5 jam dan per minggu.',
+        href: 'https://commandcode.ai',
+      },
+    ],
   },
   {
-    name: 'Claude',
-    kind: 'Paket Pro',
-    usedFor: 'Ngoding bareng agent, termasuk untuk tool yang saya bagikan di situs ini.',
-    drawback: 'Kuotanya dibatasi per 5 jam dan per minggu, dan saya sering mentok.',
-    action: 'Buka Claude',
-    href: 'https://claude.ai',
-  },
-  {
-    name: 'ChatGPT',
-    kind: 'Paket Plus',
-    usedFor: 'Membuat gambar, dan ngoding lewat Codex.',
-    drawback:
-      'Kuota ChatGPT dan Codex digabung, jadi memakai yang satu mengurangi jatah yang lain.',
-    action: 'Buka ChatGPT',
-    href: 'https://chatgpt.com',
-  },
-  {
-    name: 'OpenCode Go',
-    kind: 'Langganan model AI',
-    usedFor: 'Memakai beberapa model open source lewat satu langganan untuk proyek agent saya.',
-    drawback: 'Daftar modelnya bisa berubah, dan kuotanya juga dibatasi.',
-    action: 'Buka OpenCode',
-    href: 'https://opencode.ai/go',
-  },
-  {
-    name: 'Command Code Go',
-    kind: 'Coding agent',
-    usedFor: 'Coding agent di terminal, sebagai pilihan lain selain Claude dan Codex.',
-    drawback: 'Paket ini bisa menampilkan iklan, dan pemakaiannya dibatasi per 5 jam dan per minggu.',
-    action: 'Buka Command Code',
-    href: 'https://commandcode.ai',
-  },
-  {
-    name: 'OpenRouter',
-    kind: 'API model AI',
-    usedFor: 'Memanggil banyak model AI lewat satu API untuk proyek saya.',
-    drawback: 'Ada biaya tambahan setiap membeli kredit.',
-    action: 'Buka OpenRouter',
-    href: 'https://openrouter.ai',
+    title: 'Banyak model, satu pintu',
+    items: [
+      {
+        name: 'OpenCode Go',
+        icon: 'layers',
+        plan: 'Langganan',
+        body: 'Satu langganan untuk beberapa model open source, saya pakai di proyek agent.',
+        drawback: 'Tapi daftar modelnya bisa berubah, dan kuotanya dibatasi.',
+        href: 'https://opencode.ai/go',
+      },
+      {
+        name: 'OpenRouter',
+        icon: 'api',
+        plan: 'API',
+        body: 'Satu API untuk memanggil banyak model AI di proyek saya.',
+        drawback: 'Tapi ada biaya tambahan setiap membeli kredit.',
+        href: 'https://openrouter.ai',
+      },
+    ],
   },
 ];
 
-/** To switch /tools to English, translate this and STACK_TOOLS, then set `lang`. */
+/** To switch /tools to English, translate this and the STACK_ data, then set `lang`. */
 export const TOOLS_PAGE = {
   lang: 'id',
   metaTitle: 'Tools yang saya pakai · Zanuar',
   metaDescription:
     'Tool yang saya pakai untuk ngoding bareng agent dan membuat konten, lengkap dengan kekurangannya.',
-  eyebrow: 'Tools',
+  bubble: 'hai, saya Zanuar',
+  avatarAlt: 'Ilustrasi potret Zanuar',
   title: 'Tools yang saya pakai',
-  lede: 'Yang saya pakai untuk ngoding bareng agent dan membuat konten. Kekurangannya saya tulis juga.',
-  disclosure:
-    'Beberapa link di sini link affiliate. Saya dapat komisi kalau kamu berlangganan lewat link itu.',
-  usedForLabel: 'Saya pakai untuk',
-  drawbackLabel: 'Kekurangannya',
+  lede: 'Buat ngoding bareng agent dan bikin Shorts. Kekurangannya saya tulis juga, biar kamu bisa menimbang sendiri.',
+  featuredEyebrow: 'Buat voice-over',
+  openLabel: 'Buka',
   affiliateLabel: 'link affiliate',
-  items: STACK_TOOLS,
+  thanks:
+    'Kalau kamu berlangganan lewat link ini, kamu ikut mendukung saya bikin konten dan tool gratis. Makasih, ya!',
+  /** The ElevenLabs terms ask for both facts here: independent affiliate, may be compensated. */
+  disclosure: 'Saya affiliate independen ElevenLabs dan bisa menerima imbalan dari link ini.',
+  diagram: {
+    label: 'Diagram: suara direkam sekali, lalu dipakai untuk tiga video Shorts.',
+    record: 'Rekam sekali',
+    outputs: ['Shorts 1', 'Shorts 2', 'Shorts 3'],
+    note: 'Satu rekaman, dipakai lagi di tiap video.',
+  },
   /** Required by the ElevenLabs affiliate terms wherever its name is shown. */
   trademark:
     'ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. zanuar.dev is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program.',
