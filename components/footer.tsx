@@ -10,9 +10,13 @@ export function Footer() {
           {FOOTER.action}
         </a>
       </div>
-      <p className="foot-meta reveal" style={motionStyle(1)}>
-        {FOOTER.meta}
-      </p>
+      <div className="foot-side reveal" style={motionStyle(1)}>
+        {/* A full page load, not next/link: MotionLayer observes .reveal once per load. */}
+        <a className="foot-link" href={FOOTER.tools.href}>
+          {FOOTER.tools.label}
+        </a>
+        <p className="foot-meta">{FOOTER.meta}</p>
+      </div>
     </footer>
   );
 }

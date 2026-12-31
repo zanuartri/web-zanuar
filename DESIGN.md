@@ -9,7 +9,8 @@ decisions, and `QA-rev-04.md` for measured accessibility results. The
 `.figcraft` file is the editable visual reference. rev-02 and rev-03 are
 history.
 
-The site is one page. There are no project detail routes or retired project names.
+The site is the homepage plus `/tools`. There are no project detail routes or
+retired project names.
 
 ## Tokens
 
@@ -58,9 +59,15 @@ duration in a component.
 4. Other work: two compact rows, `herdr-rig` (Orchestration) and `web-zanuar`
    (This site). Each row is one `<a>` to its repo.
 5. About band on `--color-sunken`.
-6. Footer: one line, email CTA, "Zanuar, December 2026".
+6. Footer: one line, email CTA, "Tools I use" link to `/tools`, "Zanuar,
+   December 2026".
 
-Header anchors: brand to `#top`, Work to `#work`, About to `#about`, GitHub to
+`/tools` is in Indonesian (`lang="id"` on `main`): h1, lede, then one surface
+card per tool with its use, one drawback and one button. A tool with an
+`affiliateUrl` gets the accent button, the "link affiliate" label beside it and
+the disclosure above the list. No third-party logos.
+
+Header anchors: brand to `/#top`, Work to `/#work`, About to `/#about`, GitHub to
 the profile, then the 44x44 theme toggle. The theme boot script runs in
 `<head>` before CSS paint; the toggle stores `zanuar-theme` as `light` or
 `dark` and exposes `aria-pressed`.

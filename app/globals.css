@@ -773,6 +773,25 @@ html.motion .diagram .node:focus-visible {
   margin-top: 24px;
 }
 
+.foot-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
+.foot-link:hover {
+  color: var(--color-accent);
+}
+
 .foot-meta {
   padding-bottom: 6px;
   color: var(--color-ink-muted);
@@ -801,6 +820,92 @@ html.motion .diagram .node:focus-visible {
   max-width: 52ch;
   color: var(--color-ink-soft);
   font-size: 17px;
+}
+
+.tools-page {
+  padding-top: 64px;
+}
+
+.tools-page h1 {
+  margin-top: 12px;
+  font-size: 56px;
+  letter-spacing: -0.028em;
+}
+
+.tools-lede {
+  max-width: 52ch;
+  margin-top: 20px;
+  color: var(--color-ink-soft);
+  font-size: 19px;
+}
+
+.disclosure {
+  max-width: 64ch;
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-tint);
+  font-size: 16px;
+}
+
+.stack-list {
+  display: grid;
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack-item {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 200px;
+  gap: 32px;
+  align-items: start;
+  padding: 28px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.stack-item h2 {
+  font-size: 28px;
+  letter-spacing: -0.015em;
+}
+
+.stack-item .chip {
+  margin-top: 12px;
+}
+
+.stack-item dl {
+  margin: 0;
+}
+
+.stack-item dd {
+  max-width: 52ch;
+  margin: 4px 0 0;
+  color: var(--color-ink-soft);
+}
+
+.stack-item dd + dt {
+  margin-top: 16px;
+}
+
+.stack-action {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.affiliate-label {
+  font-size: 14px;
+  text-align: center;
+}
+
+.trademark {
+  max-width: 80ch;
+  margin-top: 32px;
+  color: var(--color-ink-muted);
+  font-size: 13px;
 }
 
 @media (max-width: 1199px) {
@@ -835,6 +940,20 @@ html.motion .diagram .node:focus-visible {
 
   .foot h2 {
     font-size: 34px;
+  }
+
+  .tools-page h1 {
+    font-size: 46px;
+  }
+
+  .stack-item {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px 32px;
+  }
+
+  .stack-action {
+    grid-column: 2;
+    justify-self: start;
   }
 }
 
@@ -1005,6 +1124,29 @@ html.motion .diagram .node:focus-visible {
     font-size: 17px;
   }
 
+  .tools-page {
+    padding-top: 32px;
+  }
+
+  .tools-page h1 {
+    font-size: 40px;
+  }
+
+  .tools-lede {
+    font-size: 17px;
+  }
+
+  .stack-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .stack-action {
+    grid-column: 1;
+    justify-self: stretch;
+  }
+
   .foot {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -1018,6 +1160,10 @@ html.motion .diagram .node:focus-visible {
   .foot .btn {
     width: auto;
     align-self: flex-start;
+  }
+
+  .foot-side {
+    align-items: flex-start;
   }
 
   .foot-meta {

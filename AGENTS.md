@@ -11,6 +11,7 @@ https://zanuar.dev.
 ## Layout
 
 - `app/page.tsx`: composes the homepage sections.
+- `app/tools/page.tsx`: `/tools`, the tools Zanuar uses; data in `STACK_TOOLS`.
 - `app/layout.tsx`: local fonts, metadata, theme boot script, `Nav`/`Footer`; imports `app/globals.css`.
 - `app/globals.css`: design tokens, base type, focus ring, reduced-motion rules.
 - `lib/content.ts`: all copy, links and structured data (hero, featured, tools, other work, about, footer, 404).
@@ -74,7 +75,7 @@ style-token changes.
 ## Conventions
 
 - Pages assemble components, not copy. Add or edit copy in `lib/content.ts`;
-  the site is one page with no project detail routes.
+  the site is the homepage plus `/tools`, with no project detail routes.
 - Never use raw hex colors or hardcoded motion durations in components. Use
   tokens from `app/globals.css` / `tailwind.config.ts` (`color/*`, `radius/*`,
   `motion/*`, `text/*`).

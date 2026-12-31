@@ -5,7 +5,7 @@ export function Nav() {
   return (
     <header>
       <div className="wrap nav-inner">
-        <a className="brand" href="#top">
+        <a className="brand" href={NAV.home}>
           {NAV.brand}
         </a>
         <nav aria-label={NAV.mainLabel}>

@@ -19,10 +19,11 @@ export const LINKS = {
 export const NAV = {
   skip: 'Skip to content',
   brand: 'zanuar',
+  home: '/#top',
   mainLabel: 'Main',
   links: [
-    { href: '#work', label: 'Work' },
-    { href: '#about', label: 'About' },
+    { href: '/#work', label: 'Work' },
+    { href: '/#about', label: 'About' },
   ],
   github: 'GitHub',
   themeLabel: 'Ganti tema',
@@ -126,7 +127,84 @@ export const ABOUT = {
 export const FOOTER = {
   title: 'If you build with agents too, come say hi.',
   action: 'Email me',
+  tools: { href: '/tools', label: 'Tools I use' },
   meta: 'Zanuar, December 2026',
+} as const;
+
+/**
+ * Paste the ElevenLabs referral link from PartnerStack between the quotes.
+ * While this is empty, /tools links to the plain ElevenLabs site and shows no
+ * affiliate label or disclosure.
+ */
+export const ELEVENLABS_AFFILIATE_URL: string = '';
+
+export type StackTool = {
+  name: string;
+  kind: string;
+  usedFor: string;
+  drawback: string;
+  action: string;
+  href: string;
+  /** Set only for an active referral link. It replaces `href` and is labelled. */
+  affiliateUrl?: string;
+};
+
+export const STACK_TOOLS: readonly StackTool[] = [
+  {
+    name: 'ElevenLabs',
+    kind: 'Suara AI',
+    usedFor:
+      'Voice-over di Shorts saya. Suara saya cukup direkam sekali, lalu dipakai lagi di video berikutnya.',
+    drawback: 'Clone suara baru tersedia di paket berbayar.',
+    action: 'Buka ElevenLabs',
+    href: 'https://elevenlabs.io',
+    affiliateUrl: ELEVENLABS_AFFILIATE_URL,
+  },
+  {
+    name: 'Claude',
+    kind: 'Paket Pro',
+    usedFor: 'Ngoding bareng agent, termasuk untuk tool yang saya bagikan di situs ini.',
+    drawback: 'Kuotanya dibatasi per 5 jam dan per minggu, dan saya sering mentok.',
+    action: 'Buka Claude',
+    href: 'https://claude.ai',
+  },
+  {
+    name: 'OpenCode Go',
+    kind: 'Paket Go',
+    usedFor: 'Memakai beberapa model open source lewat satu langganan untuk proyek agent saya.',
+    drawback: 'Daftar modelnya bisa berubah, dan kuotanya juga dibatasi.',
+    action: 'Buka OpenCode',
+    href: 'https://opencode.ai/go',
+  },
+  {
+    name: 'ChatGPT',
+    kind: 'Paket Plus',
+    usedFor: 'Membuat gambar, dan ngoding lewat Codex.',
+    drawback:
+      'Kuota ChatGPT dan Codex digabung, jadi memakai yang satu mengurangi jatah yang lain.',
+    action: 'Buka ChatGPT',
+    href: 'https://chatgpt.com',
+  },
+];
+
+/** To switch /tools to English, translate this and STACK_TOOLS, then set `lang`. */
+export const TOOLS_PAGE = {
+  lang: 'id',
+  metaTitle: 'Tools yang saya pakai · Zanuar',
+  metaDescription:
+    'Tool yang saya pakai untuk ngoding bareng agent dan membuat konten, lengkap dengan kekurangannya.',
+  eyebrow: 'Tools',
+  title: 'Tools yang saya pakai',
+  lede: 'Yang saya pakai untuk ngoding bareng agent dan membuat konten. Kekurangannya saya tulis juga.',
+  disclosure:
+    'Beberapa link di sini link affiliate. Saya dapat komisi kalau kamu berlangganan lewat link itu.',
+  usedForLabel: 'Saya pakai untuk',
+  drawbackLabel: 'Kekurangannya',
+  affiliateLabel: 'link affiliate',
+  items: STACK_TOOLS,
+  /** Required by the ElevenLabs affiliate terms wherever its name is shown. */
+  trademark:
+    'ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. zanuar.dev is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program.',
 } as const;
 
 export const NOT_FOUND = {
