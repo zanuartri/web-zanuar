@@ -181,20 +181,18 @@ export const STACK_GROUPS: readonly StackGroup[] = [
     items: [
       {
         name: 'Claude',
-        // Files not included: Anthropic asks for approval before its logo is used.
-        logo: logo('claude', 200, 32),
+        logo: logo('claude', 146, 32),
         plan: 'Paket Pro',
         body: 'Buat coding bareng agent.',
-        drawback: 'Sering kena limit.',
+        drawback: 'Gak punya image generation, jadi gak bisa bikin gambar.',
         href: 'https://claude.ai',
       },
       {
         name: 'ChatGPT',
-        // Files not included: OpenAI asks for permission before its logo is used.
-        logo: logo('chatgpt', 200, 32),
+        logo: logo('chatgpt', 111, 34),
         plan: 'Paket Plus',
         body: 'Buat bikin gambar, sama coding pakai Codex.',
-        drawback: 'Limit ChatGPT dan Codex digabung.',
+        drawback: 'Gak secerdas Claude, sama lebih sering kena limit.',
         href: 'https://chatgpt.com',
       },
     ],
@@ -207,7 +205,6 @@ export const STACK_GROUPS: readonly StackGroup[] = [
         logo: logo('command-code', 216, 40),
         plan: 'Paket Go',
         body: 'Coding agent di terminal, bisa pakai banyak model.',
-        drawback: 'Paket Go bisa ada iklannya.',
         href: 'https://commandcode.ai',
       },
       {
@@ -222,7 +219,6 @@ export const STACK_GROUPS: readonly StackGroup[] = [
         logo: logo('openrouter', 175, 32),
         plan: 'API',
         body: 'Satu API key buat banyak model.',
-        drawback: 'Beli kreditnya kena fee.',
         href: 'https://openrouter.ai',
       },
     ],
