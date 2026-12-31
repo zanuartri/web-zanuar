@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Arrow } from '@/components/arrow';
-import { ToolIcon } from '@/components/tools/tool-icon';
+import { Logo } from '@/components/tools/logo';
 import { VoiceDiagram } from '@/components/tools/voice-diagram';
 import { STACK_FEATURED, STACK_GROUPS, TOOLS_PAGE, type StackTool } from '@/lib/content';
 import { cn, motionStyle } from '@/lib/utils';
@@ -11,22 +11,24 @@ export const metadata: Metadata = {
   description: TOOLS_PAGE.metaDescription,
 };
 
-const linkProps = (tool: StackTool) => ({
+const linkProps = (tool: { href: string; affiliateUrl?: string }) => ({
   href: tool.affiliateUrl || tool.href,
   target: '_blank',
   rel: tool.affiliateUrl ? 'sponsored noopener' : 'noopener noreferrer',
 });
 
-function FeaturedTool({ tool }: { tool: StackTool }) {
+function FeaturedTool() {
+  const tool = STACK_FEATURED;
+
   return (
     <section className="wrap" aria-labelledby="featured-tool">
       <div className="featured tools-featured">
         <div>
-          <p className="eyebrow reveal" style={motionStyle(0)}>
-            {TOOLS_PAGE.featuredEyebrow}
+          <p className="reveal" style={motionStyle(0)}>
+            <Logo logo={tool.logo} alt="" />
           </p>
           <h2 id="featured-tool" className="reveal" style={motionStyle(1)}>
-            {tool.name}
+            {tool.title}
           </h2>
           <p className="featured-lede reveal" style={motionStyle(2)}>
             {tool.body}
@@ -65,13 +67,12 @@ function ToolCard({ tool, id, index }: { tool: StackTool; id: string; index: num
       aria-describedby={`${id}-about`}
       {...linkProps(tool)}
     >
-      <div className="tool-head">
-        {tool.icon ? <ToolIcon name={tool.icon} /> : null}
-        <h3 id={id}>{tool.name}</h3>
-      </div>
+      <h3 id={id} className="tool-name">
+        {tool.logo ? <Logo logo={tool.logo} alt={tool.name} /> : tool.name}
+      </h3>
       <div id={`${id}-about`}>
         <p>{tool.body}</p>
-        <p className="tool-drawback">{tool.drawback}</p>
+        {tool.drawback ? <p className="tool-drawback">{tool.drawback}</p> : null}
       </div>
       <div className="card-foot">
         <ul className="chips">
@@ -115,7 +116,7 @@ export default function ToolsPage() {
           </figcaption>
         </figure>
       </section>
-      <FeaturedTool tool={STACK_FEATURED} />
+      <FeaturedTool />
       {STACK_GROUPS.map((group, groupIndex) => (
         <section
           key={group.title}

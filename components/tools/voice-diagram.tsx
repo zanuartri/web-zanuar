@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { TOOLS_PAGE } from '@/lib/content';
 import { motionStyle } from '@/lib/utils';
 
@@ -33,24 +32,8 @@ export function VoiceDiagram() {
           />
         ))}
       </svg>
-      <span className="voice-logo d-node" style={motionStyle(2)}>
-        {/* Official files, unaltered, with clear space equal to the logo height. */}
-        <Image
-          className="on-light"
-          src="/logos/elevenlabs-logo-black.svg"
-          alt=""
-          width={150}
-          height={19}
-          unoptimized
-        />
-        <Image
-          className="on-dark"
-          src="/logos/elevenlabs-logo-white.svg"
-          alt=""
-          width={150}
-          height={19}
-          unoptimized
-        />
+      <span className="node node--manager d-node" style={motionStyle(2)}>
+        {diagram.voice}
       </span>
       <span className="voice-stem d-node" style={motionStyle(2)} aria-hidden="true" />
       <span className="voice-fork d-node" style={motionStyle(3)} aria-hidden="true" />

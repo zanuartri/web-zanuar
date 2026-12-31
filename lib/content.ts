@@ -138,78 +138,84 @@ export const FOOTER = {
  */
 export const ELEVENLABS_AFFILIATE_URL: string = '';
 
-export type ToolIconName = 'agent' | 'image' | 'terminal' | 'layers' | 'api';
+export type ToolLogo = { onLight: string; onDark: string; width: number; height: number };
+
+/** Expects public/logos/{file}-light.svg and {file}-dark.svg, official and unaltered. */
+const logo = (file: string, width: number, height: number): ToolLogo => ({
+  onLight: `/logos/${file}-light.svg`,
+  onDark: `/logos/${file}-dark.svg`,
+  width,
+  height,
+});
 
 export type StackTool = {
   name: string;
-  /** Own line icon. Most brands ask for approval before their logo is shown. */
-  icon?: ToolIconName;
+  /** Leave out to show the name as text, as for brands that ask for approval first. */
+  logo?: ToolLogo;
   plan: string;
   body: string;
-  drawback: string;
+  drawback?: string;
   href: string;
   /** Set only for an active referral link. It replaces `href` and is labelled. */
   affiliateUrl?: string;
 };
 
-export const STACK_FEATURED: StackTool = {
+export const STACK_FEATURED = {
   name: 'ElevenLabs',
-  plan: 'Suara AI',
-  body: 'Suara saya cukup direkam sekali, lalu dipakai lagi untuk voice-over Shorts berikutnya.',
-  drawback: 'Tapi clone suara baru tersedia di paket berbayar.',
+  logo: logo('elevenlabs', 231, 30),
+  title: 'Buat voice over Shorts',
+  body: 'Cukup rekam suara sekali, sisanya pakai AI.',
+  drawback: 'Clone suara cuma ada di paket berbayar.',
   href: 'https://elevenlabs.io',
   affiliateUrl: ELEVENLABS_AFFILIATE_URL,
-};
+} as const;
 
 export type StackGroup = { title: string; items: readonly StackTool[] };
 
 export const STACK_GROUPS: readonly StackGroup[] = [
   {
-    title: 'Teman ngoding',
+    title: 'AI buat coding',
     items: [
       {
         name: 'Claude',
-        icon: 'agent',
         plan: 'Paket Pro',
-        body: 'Buat ngoding bareng agent, termasuk untuk tool yang saya bagikan di situs ini.',
-        drawback: 'Tapi kuotanya dibatasi per 5 jam dan per minggu, dan saya sering mentok.',
+        body: 'Buat coding bareng agent.',
+        drawback: 'Sering kena limit.',
         href: 'https://claude.ai',
       },
       {
         name: 'ChatGPT',
-        icon: 'image',
         plan: 'Paket Plus',
-        body: 'Buat bikin gambar, dan ngoding lewat Codex.',
-        drawback: 'Tapi kuota ChatGPT dan Codex jadi satu.',
+        body: 'Buat bikin gambar, sama coding pakai Codex.',
+        drawback: 'Limit ChatGPT dan Codex digabung.',
         href: 'https://chatgpt.com',
       },
       {
         name: 'Command Code Go',
-        icon: 'terminal',
-        plan: 'Coding agent',
-        body: 'Pilihan lain di terminal, selain Claude dan Codex.',
-        drawback: 'Tapi paket ini bisa menampilkan iklan, dan dibatasi per 5 jam dan per minggu.',
+        logo: logo('command-code', 216, 40),
+        plan: 'Paket Go',
+        body: 'Coding agent di terminal.',
+        drawback: 'Paket Go bisa ada iklannya.',
         href: 'https://commandcode.ai',
       },
     ],
   },
   {
-    title: 'Banyak model, satu pintu',
+    title: 'Akses banyak model',
     items: [
       {
         name: 'OpenCode Go',
-        icon: 'layers',
-        plan: 'Langganan',
-        body: 'Satu langganan untuk beberapa model open source, saya pakai di proyek agent.',
-        drawback: 'Tapi daftar modelnya bisa berubah, dan kuotanya dibatasi.',
+        logo: logo('opencode', 145, 26),
+        plan: 'Paket Go',
+        body: 'Langganan buat akses banyak model open source.',
         href: 'https://opencode.ai/go',
       },
       {
         name: 'OpenRouter',
-        icon: 'api',
+        logo: logo('openrouter', 175, 32),
         plan: 'API',
-        body: 'Satu API untuk memanggil banyak model AI di proyek saya.',
-        drawback: 'Tapi ada biaya tambahan setiap membeli kredit.',
+        body: 'Satu API key buat banyak model.',
+        drawback: 'Beli kreditnya kena fee.',
         href: 'https://openrouter.ai',
       },
     ],
@@ -220,28 +226,26 @@ export const STACK_GROUPS: readonly StackGroup[] = [
 export const TOOLS_PAGE = {
   lang: 'id',
   metaTitle: 'Tools yang saya pakai · Zanuar',
-  metaDescription:
-    'Tool yang saya pakai untuk ngoding bareng agent dan membuat konten, lengkap dengan kekurangannya.',
+  metaDescription: 'Tools yang saya pakai buat coding sama bikin konten.',
   bubble: 'hai, saya Zanuar',
-  avatarAlt: 'Ilustrasi potret Zanuar',
+  avatarAlt: 'Ilustrasi Zanuar',
   title: 'Tools yang saya pakai',
-  lede: 'Buat ngoding bareng agent dan bikin Shorts. Kekurangannya saya tulis juga, biar kamu bisa menimbang sendiri.',
-  featuredEyebrow: 'Buat voice-over',
+  lede: 'Buat coding sama bikin konten. Kalau ada minusnya, saya tulis juga.',
   openLabel: 'Buka',
   affiliateLabel: 'link affiliate',
-  thanks:
-    'Kalau kamu berlangganan lewat link ini, kamu ikut mendukung saya bikin konten dan tool gratis. Makasih, ya!',
+  thanks: 'Kalau mau langganan, pakai link ini ya. Lumayan buat support saya bikin konten.',
   /** The ElevenLabs terms ask for both facts here: independent affiliate, may be compensated. */
-  disclosure: 'Saya affiliate independen ElevenLabs dan bisa menerima imbalan dari link ini.',
+  disclosure: 'Saya affiliate independen ElevenLabs, jadi bisa dapat imbalan dari link ini.',
   diagram: {
-    label: 'Diagram: suara direkam sekali, lalu dipakai untuk tiga video Shorts.',
+    label: 'Diagram: rekam suara sekali, jadi suara AI, lalu dipakai buat tiga Shorts.',
     record: 'Rekam sekali',
+    voice: 'Suara AI',
     outputs: ['Shorts 1', 'Shorts 2', 'Shorts 3'],
-    note: 'Satu rekaman, dipakai lagi di tiap video.',
+    note: 'Satu rekaman buat banyak Shorts.',
   },
-  /** Required by the ElevenLabs affiliate terms wherever its name is shown. */
+  /** Required by the ElevenLabs affiliate terms wherever its name or logo is shown. */
   trademark:
-    'ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. zanuar.dev is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program.',
+    'ElevenLabs and the ElevenLabs logo are registered trademarks or trademarks of ElevenLabs, Inc. Used with permission. zanuar.dev is not sponsored by, endorsed by, or affiliated with ElevenLabs except as an independent participant in the ElevenLabs Creator Affiliate Program. Other names and logos belong to their owners.',
 } as const;
 
 export const NOT_FOUND = {

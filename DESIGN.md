@@ -65,15 +65,19 @@ duration in a component.
 `/tools` is in Indonesian (`lang="id"` on `main`):
 
 1. Hero: h1, one lede and the portrait, small on phones so the h1 stays in view.
-2. Featured: `ElevenLabs` with the "Rekam sekali" to Shorts diagram.
-3. Two groups of cards, each card one `<a>` with a line icon, one use, one
-   drawback, a chip and a "Buka" action.
+2. Featured: ElevenLabs with the "Rekam sekali" to Shorts diagram.
+3. Two groups of cards. Each card is one `<a>` with the tool's logo or name, one
+   use, an optional drawback, a chip and a "Buka" action.
 
-A tool with an `affiliateUrl` gets the "link affiliate" chip. The featured tool
-also gets the thank-you note, and the disclosure line in it is required by the
-ElevenLabs terms, so keep both facts when rewording. ElevenLabs is the only
-third-party logo: official black and white files in `public/logos/`, unaltered,
-with clear space equal to the logo height. The other tools use our own icons.
+Copy is short everyday Indonesian with the usual English tech words. A tool with
+an `affiliateUrl` gets the "link affiliate" chip. The featured tool also gets the
+support note, and the disclosure line in it is required by the ElevenLabs terms,
+so keep both facts when rewording.
+
+Logos are official files in `public/logos/`, unaltered, one for each theme.
+Claude and ChatGPT show their name as text, because Anthropic and OpenAI ask for
+approval before their logos are used. With approval, add the two files and one
+`logo:` line in `STACK_GROUPS`.
 
 Header anchors: brand to `/#top`, Work to `/#work`, About to `/#about`, GitHub to
 the profile, then the 44x44 theme toggle. The theme boot script runs in
