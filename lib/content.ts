@@ -189,7 +189,7 @@ export const STACK_GROUPS: readonly StackGroup[] = [
       },
       {
         name: 'ChatGPT',
-        logo: logo('chatgpt', 111, 34),
+        logo: logo('chatgpt', 136, 33),
         plan: 'Paket Plus',
         body: 'Buat bikin gambar, sama coding pakai Codex.',
         drawback: 'Gak secerdas Claude, sama lebih sering kena limit.',
