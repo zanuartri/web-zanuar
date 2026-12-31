@@ -197,19 +197,19 @@ export const STACK_GROUPS: readonly StackGroup[] = [
         drawback: 'Limit ChatGPT dan Codex digabung.',
         href: 'https://chatgpt.com',
       },
-      {
-        name: 'Command Code Go',
-        logo: logo('command-code', 216, 40),
-        plan: 'Paket Go',
-        body: 'Coding agent di terminal.',
-        drawback: 'Paket Go bisa ada iklannya.',
-        href: 'https://commandcode.ai',
-      },
     ],
   },
   {
     title: 'Akses banyak model',
     items: [
+      {
+        name: 'Command Code Go',
+        logo: logo('command-code', 216, 40),
+        plan: 'Paket Go',
+        body: 'Coding agent di terminal, bisa pakai banyak model.',
+        drawback: 'Paket Go bisa ada iklannya.',
+        href: 'https://commandcode.ai',
+      },
       {
         name: 'OpenCode Go',
         logo: logo('opencode', 145, 26),
